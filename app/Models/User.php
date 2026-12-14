@@ -2,48 +2,59 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
-        'name',
+        'nama',
         'email',
         'password',
+        'peran',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'peran' => 'string',
+    ];
+
+    public function beritaAgenda()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return $this->hasMany(BeritaAgenda::class, 'user_id');
+    }
+
+    public function pembayaran()
+    {
+        return $this->hasMany(PembayaranPpdb::class, 'user_id');
+    }
+
+    public function verifiedPendaftaran()
+    {
+        return $this->hasMany(PendaftaranSiswa::class, 'verified_by');
+    }
+
+    public function approvedPendaftaran()
+    {
+        return $this->hasMany(PendaftaranSiswa::class, 'approved_by');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->peran === 'admin';
+    }
+
+    public function isKepsek(): bool
+    {
+        return $this->peran === 'kepsek';
     }
 }

@@ -1,0 +1,178 @@
+# Route Contracts: Admin & Kepsek Authentication
+
+**Feature**: 001-database-foundation-auth
+**Date**: 2026-12-14
+
+---
+
+## Authentication Routes (Public - No Middleware)
+
+| Method | URI | Name | Controller | Description |
+|--------|-----|------|------------|-------------|
+| GET | `/login` | `login` | `LoginController@showLoginForm` | Show login form |
+| POST | `/login` | `login.post` | `LoginController@login` | Process login |
+| POST | `/logout` | `logout` | `LogoutController@logout` | Destroy session |
+
+### Login Request (POST /login)
+
+**Headers**:
+- `Content-Type: application/x-www-form-urlencoded`
+- `X-CSRF-TOKEN: <csrf_token>`
+
+**Body**:
+```json
+{
+  "email": "string (required, email, max:255)",
+  "password": "string (required, min:8)",
+  "remember": "boolean (optional)"
+}
+```
+
+**Responses**:
+
+| Status | Condition | Body |
+|--------|-----------|------|
+| 302 | Valid credentials, role=admin | Redirect to `admin.dashboard` with session |
+| 302 | Valid credentials, role=kepsek | Redirect to `kepsek.dashboard` with session |
+| 302 | Invalid credentials | Redirect back to `/login` with errors |
+| 422 | Validation failed | Redirect back with validation errors |
+| 429 | Rate limit exceeded | Redirect back with "Too many attempts" |
+
+**Rate Limiting**: 5 attempts per minute per IP on `/login` (POST)
+
+---
+
+## Admin Routes (Middleware: `auth`, `role:admin`)
+
+| Method | URI | Name | Controller | Description |
+|--------|-----|------|------------|-------------|
+| GET | `/admin/dashboard` | `admin.dashboard` | `Admin\DashboardController@index` | Admin dashboard |
+
+**Access**: Only authenticated users with `peran = 'admin'`
+
+**403 Response**: If authenticated user has `peran = 'kepsek'`
+
+---
+
+## Kepsek Routes (Middleware: `auth`, `role:kepsek`)
+
+| Method | URI | Name | Controller | Description |
+|--------|-----|------|------------|-------------|
+| GET | `/kepsek/dashboard` | `kepsek.dashboard` | `Kepsek\DashboardController@index` | Kepsek dashboard |
+
+**Access**: Only authenticated users with `peran = 'kepsek'`
+
+**403 Response**: If authenticated user has `peran = 'admin'`
+
+---
+
+## Route Groups Structure (routes/web.php)
+
+```php
+// Guest routes (login)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+});
+
+// Authenticated routes
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
+
+    // Admin only
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    });
+
+    // Kepsek only
+    Route::middleware('role:kepsek')->prefix('kepsek')->name('kepsek.')->group(function () {
+        Route::get('/dashboard', [Kepsek\DashboardController::class, 'index'])->name('dashboard');
+    });
+});
+```
+
+---
+
+## Middleware Contract: RoleMiddleware
+
+**Class**: `App\Http\Middleware\RoleMiddleware`
+
+**Registration** (bootstrap/app.php):
+```php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->alias([
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
+    ]);
+})
+```
+
+**Handle Method**:
+```php
+public function handle(Request $request, Closure $next, string $role): Response
+{
+    if (! $request->user()) {
+        return redirect()->route('login');
+    }
+
+    if ($request->user()->peran !== $role) {
+        abort(403, 'Akses ditolak: peran tidak sesuai');
+    }
+
+    return $next($request);
+}
+```
+
+**Usage**: `middleware('role:admin')` or `middleware('role:kepsek')`
+
+---
+
+## Validation Contract: LoginRequest
+
+**Class**: `App\Http\Requests\Auth\LoginRequest`
+
+**Rules**:
+```php
+public function rules(): array
+{
+    return [
+        'email' => ['required', 'email', 'max:255'],
+        'password' => ['required', 'string', 'min:8'],
+        'remember' => ['boolean'],
+    ];
+}
+```
+
+**Messages** (Indonesian):
+```php
+public function messages(): array
+{
+    return [
+        'email.required' => 'Email wajib diisi',
+        'email.email' => 'Format email tidak valid',
+        'password.required' => 'Password wajib diisi',
+        'password.min' => 'Password minimal 8 karakter',
+    ];
+}
+```
+
+**Authentication Logic** (LoginController):
+```php
+public function login(LoginRequest $request): RedirectResponse
+{
+    $credentials = $request->only('email', 'password');
+    $remember = $request->boolean('remember');
+
+    if (Auth::attempt($credentials, $remember)) {
+        $request->session()->regenerate();
+
+        $role = Auth::user()->peran;
+        return $role === 'admin'
+            ? redirect()->intended(route('admin.dashboard'))
+            : redirect()->intended(route('kepsek.dashboard'));
+    }
+
+    return back()->withErrors([
+        'email' => 'Kredensial tidak cocok dengan data kami.',
+    ])->onlyInput('email');
+}
+```

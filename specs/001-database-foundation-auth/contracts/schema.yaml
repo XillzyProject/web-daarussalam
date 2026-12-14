@@ -1,0 +1,311 @@
+# Database Schema Contracts
+
+**Feature**: 001-database-foundation-auth
+**Date**: 2026-12-14
+
+---
+
+## Table Definitions
+
+### 1. users
+```sql
+CREATE TABLE `users` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `peran` ENUM('admin','kepsek') NOT NULL,
+  `email_verified_at` TIMESTAMP NULL DEFAULT NULL,
+  `remember_token` VARCHAR(100) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 2. profil_sekolah
+```sql
+CREATE TABLE `profil_sekolah` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_sekolah` VARCHAR(255) NOT NULL,
+  `nsm` VARCHAR(50) NOT NULL,
+  `npsn` VARCHAR(50) NOT NULL,
+  `akreditasi` VARCHAR(10) NOT NULL,
+  `alamat` TEXT NOT NULL,
+  `visi` TEXT NULL DEFAULT NULL,
+  `misi` TEXT NULL DEFAULT NULL,
+  `sejarah` TEXT NULL DEFAULT NULL,
+  `no_telepon` VARCHAR(20) NULL DEFAULT NULL,
+  `email` VARCHAR(255) NULL DEFAULT NULL,
+  `jam_operasional` VARCHAR(100) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 3. kurikulum_materi
+```sql
+CREATE TABLE `kurikulum_materi` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `kategori` ENUM('kurikulum','program_harian','ekstrakurikuler') NOT NULL,
+  `judul` VARCHAR(255) NOT NULL,
+  `deskripsi` TEXT NULL DEFAULT NULL,
+  `jadwal_atau_usia` VARCHAR(255) NULL DEFAULT NULL,
+  `urutan` INT NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 4. fasilitas
+```sql
+CREATE TABLE `fasilitas` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_fasilitas` VARCHAR(255) NOT NULL,
+  `deskripsi` TEXT NULL DEFAULT NULL,
+  `kondisi` VARCHAR(50) NOT NULL DEFAULT 'baik',
+  `foto_path` VARCHAR(500) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 5. guru
+```sql
+CREATE TABLE `guru` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_lengkap` VARCHAR(255) NOT NULL,
+  `jabatan` VARCHAR(100) NOT NULL,
+  `pendidikan_terakhir` VARCHAR(100) NULL DEFAULT NULL,
+  `tugas_kelas` VARCHAR(50) NULL DEFAULT NULL,
+  `urutan` INT NOT NULL DEFAULT 0,
+  `foto_path` VARCHAR(500) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 6. berita_agenda
+```sql
+CREATE TABLE `berita_agenda` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `jenis` ENUM('berita','agenda') NOT NULL,
+  `judul` VARCHAR(255) NOT NULL,
+  `slug` VARCHAR(255) NOT NULL,
+  `ringkasan` TEXT NULL DEFAULT NULL,
+  `isi_konten` LONGTEXT NULL DEFAULT NULL,
+  `tanggal_kegiatan` DATE NULL DEFAULT NULL,
+  `gambar_path` VARCHAR(500) NULL DEFAULT NULL,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 0,
+  `user_id` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `berita_agenda_slug_unique` (`slug`),
+  KEY `berita_agenda_user_id_foreign` (`user_id`),
+  CONSTRAINT `berita_agenda_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 7. prestasi_siswa
+```sql
+CREATE TABLE `prestasi_siswa` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_kegiatan` VARCHAR(255) NOT NULL,
+  `tingkat` VARCHAR(50) NOT NULL,
+  `peringkat` VARCHAR(50) NOT NULL,
+  `tahun` YEAR NOT NULL,
+  `nama_peraih` VARCHAR(255) NOT NULL,
+  `deskripsi` TEXT NULL DEFAULT NULL,
+  `foto_path` VARCHAR(500) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 8. tahun_ajaran
+```sql
+CREATE TABLE `tahun_ajaran` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_tahun` VARCHAR(20) NOT NULL,
+  `kuota_kelas_a` INT NOT NULL DEFAULT 25,
+  `kuota_kelas_b` INT NOT NULL DEFAULT 55,
+  `total_biaya` BIGINT NOT NULL DEFAULT 1300000,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `tahun_ajaran_nama_tahun_unique` (`nama_tahun`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 9. gelombang_ppdb
+```sql
+CREATE TABLE `gelombang_ppdb` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tahun_ajaran_id` BIGINT UNSIGNED NOT NULL,
+  `nama_gelombang` VARCHAR(100) NOT NULL,
+  `nomor_gelombang` TINYINT UNSIGNED NOT NULL,
+  `tanggal_mulai` DATE NOT NULL,
+  `tanggal_selesai` DATE NOT NULL,
+  `status_buka` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `gelombang_ppdb_tahun_ajaran_id_foreign` (`tahun_ajaran_id`),
+  CONSTRAINT `gelombang_ppdb_tahun_ajaran_id_foreign` FOREIGN KEY (`tahun_ajaran_id`) REFERENCES `tahun_ajaran` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 10. pendaftaran_siswa
+```sql
+CREATE TABLE `pendaftaran_siswa` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `no_pendaftaran` VARCHAR(30) NOT NULL,
+  `tahun_ajaran_id` BIGINT UNSIGNED NOT NULL,
+  `gelombang_id` BIGINT UNSIGNED NOT NULL,
+  `jalur_daftar` ENUM('online','offline') NOT NULL,
+  `kelompok_belajar` ENUM('A','B') NOT NULL,
+  `ukuran_seragam` ENUM('S','M','L','XL') NOT NULL,
+  `nama_lengkap` VARCHAR(255) NOT NULL,
+  `nama_panggilan` VARCHAR(100) NULL DEFAULT NULL,
+  `nik_anak` CHAR(16) NOT NULL,
+  `no_akta_lahir` VARCHAR(50) NULL DEFAULT NULL,
+  `tempat_lahir` VARCHAR(100) NULL DEFAULT NULL,
+  `tanggal_lahir` DATE NOT NULL,
+  `jenis_kelamin` ENUM('L','P') NOT NULL,
+  `anak_ke` TINYINT UNSIGNED NULL DEFAULT NULL,
+  `jumlah_saudara` TINYINT UNSIGNED NULL DEFAULT NULL,
+  `alamat_lengkap` TEXT NOT NULL,
+  `status_berkas` ENUM('belum_dicek','kurang_berkas','lengkap') NOT NULL DEFAULT 'belum_dicek',
+  `catatan_kekurangan` TEXT NULL DEFAULT NULL,
+  `status_pendaftaran` ENUM('menunggu_verifikasi','terverifikasi','diterima','ditolak') NOT NULL DEFAULT 'menunggu_verifikasi',
+  `verified_by` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `approved_by` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `is_active` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `pendaftaran_siswa_no_pendaftaran_unique` (`no_pendaftaran`),
+  UNIQUE KEY `pendaftaran_siswa_nik_anak_tahun_ajaran_id_is_active_unique` (`nik_anak`, `tahun_ajaran_id`, `is_active`),
+  KEY `pendaftaran_siswa_tahun_ajaran_id_foreign` (`tahun_ajaran_id`),
+  KEY `pendaftaran_siswa_gelombang_id_foreign` (`gelombang_id`),
+  KEY `pendaftaran_siswa_verified_by_foreign` (`verified_by`),
+  KEY `pendaftaran_siswa_approved_by_foreign` (`approved_by`),
+  CONSTRAINT `pendaftaran_siswa_tahun_ajaran_id_foreign` FOREIGN KEY (`tahun_ajaran_id`) REFERENCES `tahun_ajaran` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `pendaftaran_siswa_gelombang_id_foreign` FOREIGN KEY (`gelombang_id`) REFERENCES `gelombang_ppdb` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `pendaftaran_siswa_verified_by_foreign` FOREIGN KEY (`verified_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `pendaftaran_siswa_approved_by_foreign` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 11. orang_tua_siswa
+```sql
+CREATE TABLE `orang_tua_siswa` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `pendaftaran_id` BIGINT UNSIGNED NOT NULL,
+  `no_kk` CHAR(16) NOT NULL,
+  `nama_ayah` VARCHAR(255) NOT NULL,
+  `nik_ayah` CHAR(16) NOT NULL,
+  `pekerjaan_ayah` VARCHAR(100) NULL DEFAULT NULL,
+  `penghasilan_ayah` VARCHAR(50) NULL DEFAULT NULL,
+  `nama_ibu` VARCHAR(255) NOT NULL,
+  `nik_ibu` CHAR(16) NOT NULL,
+  `pekerjaan_ibu` VARCHAR(100) NULL DEFAULT NULL,
+  `penghasilan_ibu` VARCHAR(50) NULL DEFAULT NULL,
+  `no_hp_wa` VARCHAR(20) NOT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `orang_tua_siswa_pendaftaran_id_unique` (`pendaftaran_id`),
+  CONSTRAINT `orang_tua_siswa_pendaftaran_id_foreign` FOREIGN KEY (`pendaftaran_id`) REFERENCES `pendaftaran_siswa` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+### 12. pembayaran_ppdb
+```sql
+CREATE TABLE `pembayaran_ppdb` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `pendaftaran_id` BIGINT UNSIGNED NOT NULL,
+  `user_id` BIGINT UNSIGNED NOT NULL,
+  `kategori_pembayaran` ENUM('pembayaran_1','cicilan_2','pelunasan') NOT NULL,
+  `tahap_ke` TINYINT UNSIGNED NOT NULL,
+  `nominal` BIGINT NOT NULL,
+  `metode_bayar` ENUM('tunai','transfer') NOT NULL,
+  `tanggal_bayar` DATE NOT NULL,
+  `catatan` TEXT NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `pembayaran_ppdb_pendaftaran_id_kategori_pembayaran_unique` (`pendaftaran_id`, `kategori_pembayaran`),
+  KEY `pembayaran_ppdb_pendaftaran_id_foreign` (`pendaftaran_id`),
+  KEY `pembayaran_ppdb_user_id_foreign` (`user_id`),
+  CONSTRAINT `pembayaran_ppdb_pendaftaran_id_foreign` FOREIGN KEY (`pendaftaran_id`) REFERENCES `pendaftaran_siswa` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `pembayaran_ppdb_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+---
+
+## Index Summary
+
+| Table | Index Name | Columns | Type |
+|-------|------------|---------|------|
+| users | PRIMARY | id | PRIMARY |
+| users | users_email_unique | email | UNIQUE |
+| profil_sekolah | PRIMARY | id | PRIMARY |
+| kurikulum_materi | PRIMARY | id | PRIMARY |
+| fasilitas | PRIMARY | id | PRIMARY |
+| guru | PRIMARY | id | PRIMARY |
+| berita_agenda | PRIMARY | id | PRIMARY |
+| berita_agenda | berita_agenda_slug_unique | slug | UNIQUE |
+| berita_agenda | berita_agenda_user_id_foreign | user_id | INDEX |
+| prestasi_siswa | PRIMARY | id | PRIMARY |
+| tahun_ajaran | PRIMARY | id | PRIMARY |
+| tahun_ajaran | tahun_ajaran_nama_tahun_unique | nama_tahun | UNIQUE |
+| gelombang_ppdb | PRIMARY | id | PRIMARY |
+| gelombang_ppdb | gelombang_ppdb_tahun_ajaran_id_foreign | tahun_ajaran_id | INDEX |
+| pendaftaran_siswa | PRIMARY | id | PRIMARY |
+| pendaftaran_siswa | pendaftaran_siswa_no_pendaftaran_unique | no_pendaftaran | UNIQUE |
+| pendaftaran_siswa | pendaftaran_siswa_nik_anak_tahun_ajaran_id_is_active_unique | nik_anak, tahun_ajaran_id, is_active | UNIQUE (COMPOSITE) |
+| pendaftaran_siswa | pendaftaran_siswa_tahun_ajaran_id_foreign | tahun_ajaran_id | INDEX |
+| pendaftaran_siswa | pendaftaran_siswa_gelombang_id_foreign | gelombang_id | INDEX |
+| pendaftaran_siswa | pendaftaran_siswa_verified_by_foreign | verified_by | INDEX |
+| pendaftaran_siswa | pendaftaran_siswa_approved_by_foreign | approved_by | INDEX |
+| orang_tua_siswa | PRIMARY | id | PRIMARY |
+| orang_tua_siswa | orang_tua_siswa_pendaftaran_id_unique | pendaftaran_id | UNIQUE (FK) |
+| pembayaran_ppdb | PRIMARY | id | PRIMARY |
+| pembayaran_ppdb | pembayaran_ppdb_pendaftaran_id_kategori_pembayaran_unique | pendaftaran_id, kategori_pembayaran | UNIQUE (COMPOSITE) |
+| pembayaran_ppdb | pembayaran_ppdb_pendaftaran_id_foreign | pendaftaran_id | INDEX |
+| pembayaran_ppdb | pembayaran_ppdb_user_id_foreign | user_id | INDEX |
+
+---
+
+## Foreign Key Summary
+
+| Child Table | Child Column | Parent Table | Parent Column | On Delete |
+|-------------|--------------|--------------|---------------|-----------|
+| berita_agenda | user_id | users | id | SET NULL |
+| gelombang_ppdb | tahun_ajaran_id | tahun_ajaran | id | CASCADE |
+| pendaftaran_siswa | tahun_ajaran_id | tahun_ajaran | id | RESTRICT |
+| pendaftaran_siswa | gelombang_id | gelombang_ppdb | id | RESTRICT |
+| pendaftaran_siswa | verified_by | users | id | SET NULL |
+| pendaftaran_siswa | approved_by | users | id | SET NULL |
+| orang_tua_siswa | pendaftaran_id | pendaftaran_siswa | id | CASCADE |
+| pembayaran_ppdb | pendaftaran_id | pendaftaran_siswa | id | RESTRICT |
+| pembayaran_ppdb | user_id | users | id | RESTRICT |
+
+---
+
+## Charset & Collation
+
+All tables: `CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
+Engine: `InnoDB`
