@@ -78,7 +78,7 @@
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
         <h2 class="text-lg font-semibold text-gray-900 mb-4">Menu Utama</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a href="{{ route('admin.pendaftaran.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+            <a href="{{ route('admin.tahun-ajaran.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Kelola Pendaftaran</h3>
                 <p class="text-sm text-gray-500 mt-1">Verifikasi dan kelola data pendaftar</p>
             </a>

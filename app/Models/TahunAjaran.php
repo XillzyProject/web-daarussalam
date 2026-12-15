@@ -16,6 +16,8 @@ class TahunAjaran extends Model
         'kuota_kelas_b',
         'total_biaya',
         'is_active',
+        'kelas_a_buka',
+        'kelas_b_buka',
     ];
 
     protected $casts = [
@@ -23,6 +25,8 @@ class TahunAjaran extends Model
         'kuota_kelas_b' => 'integer',
         'total_biaya' => 'integer',
         'is_active' => 'boolean',
+        'kelas_a_buka' => 'boolean',
+        'kelas_b_buka' => 'boolean',
     ];
 
     public function gelombang()

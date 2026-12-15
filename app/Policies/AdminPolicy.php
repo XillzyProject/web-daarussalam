@@ -61,4 +61,28 @@ class AdminPolicy
     {
         return $user->peran === 'admin';
     }
+
+    /**
+     * Determine if the user can manage facilities.
+     */
+    public function manageFacilities(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
+
+    /**
+     * Determine if the user can manage curriculum and extracurriculars.
+     */
+    public function manageCurriculum(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
+
+    /**
+     * Determine if the user can manage student achievements.
+     */
+    public function manageAchievements(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
 }

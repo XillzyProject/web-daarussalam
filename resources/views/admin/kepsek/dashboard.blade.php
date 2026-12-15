@@ -78,27 +78,27 @@
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
         <h2 class="text-lg font-semibold text-gray-900 mb-4">Menu Utama</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a href="{{ route('kepsek.pendaftaran.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.profil-sekolah') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Kelola Pendaftaran</h3>
                 <p class="text-sm text-gray-500 mt-1">Setujui/tolak pendaftaran siswa</p>
             </a>
-            <a href="{{ route('kepsek.prestasi.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.prestasi-siswa') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Prestasi Siswa</h3>
                 <p class="text-sm text-gray-500 mt-1">Kelola prestasi siswa</p>
             </a>
-            <a href="{{ route('kepsek.berita-agenda.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.berita-agenda') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Berita & Agenda</h3>
                 <p class="text-sm text-gray-500 mt-1">Kelola berita dan agenda sekolah</p>
             </a>
-            <a href="{{ route('kepsek.kurikulum.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.kurikulum-materi') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Kurikulum & Ekstrakurikuler</h3>
                 <p class="text-sm text-gray-500 mt-1">Kelola kurikulum dan ekstrakurikuler</p>
             </a>
-            <a href="{{ route('kepsek.fasilitas.index') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.fasilitas') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Fasilitas Sekolah</h3>
                 <p class="text-sm text-gray-500 mt-1">Kelola data fasilitas</p>
             </a>
-            <a href="{{ route('kepsek.profil-sekolah.edit') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+            <a href="{{ route('kepsek.cms.profil-sekolah') }}" class="p-4 border border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
                 <h3 class="font-medium text-gray-900">Profil Sekolah</h3>
                 <p class="text-sm text-gray-500 mt-1">Lihat informasi profil sekolah</p>
             </a>

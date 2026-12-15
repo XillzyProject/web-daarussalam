@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\QuotaService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class PendaftaranSiswa extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public const SEAT_STATUSES = ['terverifikasi', 'diterima'];
 
     protected $table = 'pendaftaran_siswa';
     protected $fillable = [
@@ -46,6 +49,47 @@ class PendaftaranSiswa extends Model
     ];
 
     protected $dates = ['deleted_at'];
+
+    protected static function booted(): void
+    {
+        // restore() also fires saved, before Eloquent replaces the original attributes.
+        static::saved(function (self $student) {
+            $before = self::seat($student->getRawOriginal());
+            $after = self::seat($student->getAttributes());
+            if ($before !== $after) {
+                self::syncSeats([$before, $after]);
+            }
+        });
+
+        static::deleted(function (self $student) {
+            // SoftDeletes has already synchronized deleted_at on the original model.
+            $attributes = $student->getRawOriginal();
+            if (! $student->isForceDeleting()) {
+                unset($attributes['deleted_at']);
+            }
+            self::syncSeats([self::seat($attributes)]);
+        });
+    }
+
+    private static function seat(array $attributes): ?array
+    {
+        if (isset($attributes['deleted_at']) || ! in_array($attributes['status_pendaftaran'] ?? null, self::SEAT_STATUSES, true)) {
+            return null;
+        }
+
+        return [(int) $attributes['tahun_ajaran_id'], $attributes['kelompok_belajar']];
+    }
+
+    private static function syncSeats(array $seats): void
+    {
+        $classesByYear = [];
+        foreach (array_filter($seats) as [$yearId, $class]) {
+            $classesByYear[$yearId][] = $class;
+        }
+        if ($classesByYear) {
+            app(QuotaService::class)->syncSeats($classesByYear);
+        }
+    }
 
     public function tahunAjaran()
     {
