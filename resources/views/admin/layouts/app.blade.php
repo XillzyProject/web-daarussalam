@@ -25,6 +25,12 @@
                     ">
                         {{ auth()->user()->isAdmin() ? 'Operator TU' : 'Kepala Sekolah' }}
                     </span>
+
+                    <nav class="ml-8 flex items-center space-x-4 text-sm font-medium text-gray-600">
+                        <a href="{{ auth()->user()->isAdmin() ? url('/admin/dashboard') : url('/kepsek/dashboard') }}" class="hover:text-indigo-600">Dasbor</a>
+                        <a href="{{ url('/admin/pendaftaran') }}" class="hover:text-indigo-600">Pendaftaran</a>
+                        <a href="{{ url('/admin/pembayaran/rekap') }}" class="hover:text-indigo-600">Rekap Pembayaran</a>
+                    </nav>
                 </div>
                 <div class="flex items-center space-x-4">
                     <span class="text-sm text-gray-700">{{ auth()->user()->nama }}</span>

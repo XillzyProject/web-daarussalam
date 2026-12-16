@@ -130,7 +130,7 @@ class StorePendaftaranRequest extends FormRequest
     /**
      * Get the reference date for age validation (July 1 of academic year start year - 48 months).
      */
-    private function getReferenceDate(TahunAjaran $tahunAjaran): string
+    protected function getReferenceDate(TahunAjaran $tahunAjaran): string
     {
         $year = (int) substr($tahunAjaran->nama_tahun, 0, 4);
         return date('Y-m-d', strtotime("{$year}-07-01 -48 months"));

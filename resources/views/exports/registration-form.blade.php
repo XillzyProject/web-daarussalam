@@ -6,46 +6,46 @@
     <style>
         body {
             font-family: 'DejaVu Sans', sans-serif;
-            font-size: 11px;
-            line-height: 1.4;
-            margin: 20px;
+            font-size: 9px;
+            line-height: 1.25;
+            margin: 10px;
             color: #333;
         }
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             border-bottom: 2px solid #2563EB;
-            padding-bottom: 10px;
+            padding-bottom: 4px;
         }
         .header h1 {
             margin: 0;
-            font-size: 20px;
+            font-size: 15px;
             color: #1E40AF;
         }
         .header p {
-            margin: 5px 0;
-            font-size: 12px;
+            margin: 2px 0;
+            font-size: 9px;
         }
         .section {
-            margin-bottom: 15px;
+            margin-bottom: 6px;
         }
         .section-title {
             background-color: #DBEAFE;
             color: #1E40AF;
-            padding: 5px 10px;
+            padding: 2px 8px;
             font-weight: bold;
-            font-size: 12px;
+            font-size: 9px;
             border-radius: 3px 3px 0 0;
         }
         .section-content {
             border: 1px solid #BFDBFE;
             border-top: none;
-            padding: 10px;
+            padding: 5px 8px;
             border-radius: 0 0 3px 3px;
         }
         .row {
             display: flex;
-            margin-bottom: 8px;
+            margin-bottom: 3px;
         }
         .label {
             width: 200px;
@@ -59,49 +59,49 @@
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 4px;
         }
         .grid-3 {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
+            gap: 4px;
         }
         .field {
             display: flex;
             flex-direction: column;
         }
         .field label {
-            font-size: 10px;
+            font-size: 8px;
             color: #6B7280;
-            margin-bottom: 2px;
+            margin-bottom: 0;
         }
         .field span {
-            font-size: 11px;
+            font-size: 9px;
             color: #1F2937;
         }
         .footer {
-            margin-top: 30px;
+            margin-top: 8px;
             text-align: center;
-            font-size: 10px;
+            font-size: 8px;
             color: #9CA3AF;
         }
         .signature-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 40px;
-            margin-top: 40px;
+            gap: 20px;
+            margin-top: 18px;
         }
         .signature-box {
             text-align: center;
         }
         .signature-line {
             border-top: 1px solid #374151;
-            margin-top: 40px;
-            padding-top: 5px;
-            font-size: 11px;
+            margin-top: 22px;
+            padding-top: 3px;
+            font-size: 9px;
         }
         @page {
-            margin: 15mm;
+            margin: 10mm;
         }
     </style>
 </head>

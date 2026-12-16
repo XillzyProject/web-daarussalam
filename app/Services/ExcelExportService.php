@@ -13,22 +13,20 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 class ExcelExportService
 {
-    public function generateRegistrationList(TahunAjaran $tahunAjaran, ?string $kelas = null, ?string $status = null): string
+    /**
+     * @param  array<string, mixed>  $filters  q, kelas, status, status_berkas, gelombang_id, jalur_daftar
+     */
+    public function generateRegistrationList(TahunAjaran $tahunAjaran, array $filters = []): string
     {
-        $query = PendaftaranSiswa::where('tahun_ajaran_id', $tahunAjaran->id)
+        $kelas = $filters['kelas'] ?? null;
+        $status = $filters['status'] ?? null;
+
+        $pendaftarans = PendaftaranSiswa::where('tahun_ajaran_id', $tahunAjaran->id)
+            ->filtered($filters)
             ->with(['orangTua', 'gelombang'])
             ->orderBy('kelompok_belajar')
-            ->orderBy('nama_lengkap');
-
-        if ($kelas) {
-            $query->where('kelompok_belajar', $kelas);
-        }
-
-        if ($status) {
-            $query->where('status_pendaftaran', $status);
-        }
-
-        $pendaftarans = $query->get();
+            ->orderBy('nama_lengkap')
+            ->get();
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
@@ -141,9 +139,11 @@ class ExcelExportService
         return $content;
     }
 
-    public function downloadRegistrationList(TahunAjaran $tahunAjaran, ?string $kelas = null, ?string $status = null)
+    public function downloadRegistrationList(TahunAjaran $tahunAjaran, array $filters = [])
     {
-        $content = $this->generateRegistrationList($tahunAjaran, $kelas, $status);
+        $kelas = $filters['kelas'] ?? null;
+        $status = $filters['status'] ?? null;
+        $content = $this->generateRegistrationList($tahunAjaran, $filters);
         $filename = "daftar-pendaftar-{$tahunAjaran->nama_tahun}";
         if ($kelas) {
             $filename .= "-kelas-{$kelas}";
@@ -156,6 +156,65 @@ class ExcelExportService
         return response($content)
             ->header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
             ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
+    }
+
+    /**
+     * Payment recap sheet for one academic year.
+     */
+    public function generatePaymentRecap(TahunAjaran $tahunAjaran, $pembayaran): string
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->mergeCells('A1:G1');
+        $sheet->setCellValue('A1', "Rekap Pembayaran PPDB {$tahunAjaran->nama_tahun}");
+        $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(16);
+        $sheet->getStyle('A1')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+
+        $headers = ['No', 'No Pendaftaran', 'Nama Pendaftar', 'Kategori', 'Tahap', 'Nominal', 'Tanggal Bayar'];
+        foreach ($headers as $colIndex => $header) {
+            $sheet->setCellValue($this->getColumnLetter($colIndex + 1).'3', $header);
+        }
+
+        $lastCol = $this->getColumnLetter(count($headers));
+        $sheet->getStyle("A3:{$lastCol}3")->getFont()->setBold(true)->getColor()->setRGB('FFFFFF');
+        $sheet->getStyle("A3:{$lastCol}3")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('2563EB');
+
+        $row = 4;
+        $no = 1;
+        foreach ($pembayaran as $bayar) {
+            $sheet->setCellValue("A{$row}", $no++);
+            $sheet->setCellValue("B{$row}", $bayar->pendaftaran?->no_pendaftaran);
+            $sheet->setCellValue("C{$row}", $bayar->pendaftaran?->nama_lengkap);
+            $sheet->setCellValue("D{$row}", $bayar->kategori_pembayaran);
+            $sheet->setCellValue("E{$row}", $bayar->tahap_ke);
+            $sheet->setCellValue("F{$row}", $bayar->nominal);
+            $sheet->setCellValue("G{$row}", $bayar->tanggal_bayar?->format('d-m-Y'));
+            $row++;
+        }
+
+        $sheet->setCellValue("E{$row}", 'Total');
+        $sheet->setCellValue("F{$row}", (int) collect($pembayaran)->sum('nominal'));
+        $sheet->getStyle("E{$row}:F{$row}")->getFont()->setBold(true);
+
+        foreach (range('A', $lastCol) as $col) {
+            $sheet->getColumnDimension($col)->setAutoSize(true);
+        }
+
+        $writer = new Xlsx($spreadsheet);
+        $tempFile = tempnam(sys_get_temp_dir(), 'export_');
+        $writer->save($tempFile);
+        $content = file_get_contents($tempFile);
+        unlink($tempFile);
+
+        return $content;
+    }
+
+    public function downloadPaymentRecap(TahunAjaran $tahunAjaran, $pembayaran)
+    {
+        return response($this->generatePaymentRecap($tahunAjaran, $pembayaran))
+            ->header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->header('Content-Disposition', "attachment; filename=\"rekap-pembayaran-{$tahunAjaran->nama_tahun}.xlsx\"");
     }
 
     private function getColumnLetter(int $col): string

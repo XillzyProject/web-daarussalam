@@ -15,6 +15,15 @@ class KepsekPolicy
     }
 
     /**
+     * Determine if the user can read the registrant operations pages.
+     * Kepsek is read-only: no write abilities are defined here on purpose.
+     */
+    public function viewRegistrations(User $user): bool
+    {
+        return $user->peran === 'kepsek';
+    }
+
+    /**
      * Determine if the user can approve/reject registrations.
      */
     public function approveRegistrations(User $user): bool

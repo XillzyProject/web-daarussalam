@@ -15,6 +15,30 @@ class AdminPolicy
     }
 
     /**
+     * Determine if the user can read the registrant operations pages.
+     */
+    public function viewRegistrations(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
+
+    /**
+     * Determine if the user can create and update registrations.
+     */
+    public function updateRegistrations(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
+
+    /**
+     * Determine if the user can soft delete registrations.
+     */
+    public function deleteRegistrations(User $user): bool
+    {
+        return $user->peran === 'admin';
+    }
+
+    /**
      * Determine if the user can verify registrations.
      */
     public function verifyRegistrations(User $user): bool

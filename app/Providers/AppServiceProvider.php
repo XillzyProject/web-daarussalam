@@ -40,6 +40,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-curriculum-admin', [AdminPolicy::class, 'manageCurriculum']);
         Gate::define('manage-achievements-admin', [AdminPolicy::class, 'manageAchievements']);
 
+        Gate::define('view-registrations', fn (User $user) => app(AdminPolicy::class)->viewRegistrations($user)
+            || app(KepsekPolicy::class)->viewRegistrations($user));
+        Gate::define('update-registrations', [AdminPolicy::class, 'updateRegistrations']);
+        Gate::define('delete-registrations', [AdminPolicy::class, 'deleteRegistrations']);
+
         Gate::define('access-kepsek', [KepsekPolicy::class, 'accessKepsek']);
         Gate::define('approve-registrations', [KepsekPolicy::class, 'approveRegistrations']);
         Gate::define('manage-achievements-kepsek', [KepsekPolicy::class, 'manageAchievements']);

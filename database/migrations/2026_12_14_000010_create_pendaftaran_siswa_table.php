@@ -31,9 +31,12 @@ return new class extends Migration
             $table->text('alamat_lengkap');
             $table->enum('status_berkas', ['belum_dicek', 'kurang_berkas', 'lengkap'])->default('belum_dicek');
             $table->text('catatan_kekurangan')->nullable();
+            $table->text('alasan_penolakan')->nullable();
             $table->enum('status_pendaftaran', ['menunggu_verifikasi', 'terverifikasi', 'diterima', 'ditolak'])->default('menunggu_verifikasi');
             $table->foreignId('verified_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('verified_at')->nullable();
             $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('approved_at')->nullable();
             // is_active PRIMARY soft-delete sentinel: 1 = live, NULL = soft-deleted.
             // NULL (not 0) keeps the composite unique index permissive: MySQL treats
             // NULLs as distinct, so several historical rows for the same NIK never collide.

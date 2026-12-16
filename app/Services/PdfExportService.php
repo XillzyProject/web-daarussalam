@@ -31,47 +31,61 @@ class PdfExportService
             ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
     }
 
-    public function generateRegistrationList(TahunAjaran $tahunAjaran, ?string $kelas = null, ?string $status = null): string
+    /**
+     * @param  array<string, mixed>  $filters  q, kelas, status, status_berkas, gelombang_id, jalur_daftar
+     */
+    public function generateRegistrationList(TahunAjaran $tahunAjaran, array $filters = []): string
     {
-        $query = PendaftaranSiswa::where('tahun_ajaran_id', $tahunAjaran->id)
+        $pendaftarans = PendaftaranSiswa::where('tahun_ajaran_id', $tahunAjaran->id)
+            ->filtered($filters)
             ->with(['orangTua', 'gelombang'])
             ->orderBy('kelompok_belajar')
-            ->orderBy('nama_lengkap');
-
-        if ($kelas) {
-            $query->where('kelompok_belajar', $kelas);
-        }
-
-        if ($status) {
-            $query->where('status_pendaftaran', $status);
-        }
-
-        $pendaftarans = $query->get();
+            ->orderBy('nama_lengkap')
+            ->get();
 
         $pdf = Pdf::loadView('exports.registration-list', [
             'pendaftarans' => $pendaftarans,
             'tahunAjaran' => $tahunAjaran,
-            'kelas' => $kelas,
-            'status' => $status,
+            'kelas' => $filters['kelas'] ?? null,
+            'status' => $filters['status'] ?? null,
         ])->setPaper('a4', 'landscape');
 
         return $pdf->output();
     }
 
-    public function downloadRegistrationList(TahunAjaran $tahunAjaran, ?string $kelas = null, ?string $status = null)
+    public function downloadRegistrationList(TahunAjaran $tahunAjaran, array $filters = [])
     {
-        $pdf = $this->generateRegistrationList($tahunAjaran, $kelas, $status);
+        $pdf = $this->generateRegistrationList($tahunAjaran, $filters);
         $filename = "daftar-pendaftar-{$tahunAjaran->nama_tahun}";
-        if ($kelas) {
-            $filename .= "-kelas-{$kelas}";
+        if (! empty($filters['kelas'])) {
+            $filename .= "-kelas-{$filters['kelas']}";
         }
-        if ($status) {
-            $filename .= "-{$status}";
+        if (! empty($filters['status'])) {
+            $filename .= "-{$filters['status']}";
         }
         $filename .= ".pdf";
 
         return response($pdf)
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
+    }
+
+    public function generatePaymentRecap(TahunAjaran $tahunAjaran, $pembayaran): string
+    {
+        $pdf = Pdf::loadView('admin.exports.pembayaran-rekap', [
+            'pembayaran' => $pembayaran,
+            'tahunAjaran' => $tahunAjaran,
+        ])->setPaper('a4', 'landscape');
+
+        return $pdf->output();
+    }
+
+    public function downloadPaymentRecap(TahunAjaran $tahunAjaran, $pembayaran)
+    {
+        $pdf = $this->generatePaymentRecap($tahunAjaran, $pembayaran);
+
+        return response($pdf)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', "attachment; filename=\"rekap-pembayaran-{$tahunAjaran->nama_tahun}.pdf\"");
     }
 }

@@ -34,9 +34,12 @@ class PendaftaranSiswa extends Model
         'alamat_lengkap',
         'status_berkas',
         'catatan_kekurangan',
+        'alasan_penolakan',
         'status_pendaftaran',
         'verified_by',
+        'verified_at',
         'approved_by',
+        'approved_at',
         'is_active',
     ];
 
@@ -46,7 +49,9 @@ class PendaftaranSiswa extends Model
         'jumlah_saudara' => 'integer',
         'is_active' => 'boolean',
         'verified_by' => 'integer',
+        'verified_at' => 'datetime',
         'approved_by' => 'integer',
+        'approved_at' => 'datetime',
     ];
 
     protected $dates = ['deleted_at'];
@@ -128,6 +133,30 @@ class PendaftaranSiswa extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
+    }
+
+    /**
+     * Shared list filter used by the admin screen and both exports.
+     * Soft-deleted rows are excluded by the SoftDeletes global scope.
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    public function scopeFiltered($query, array $filters)
+    {
+        return $query
+            ->when($filters['q'] ?? null, function ($q, $term) {
+                $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
+
+                $q->where(fn ($w) => $w->where('nama_lengkap', 'like', $like)
+                    ->orWhere('no_pendaftaran', 'like', $like)
+                    ->orWhere('nik_anak', 'like', $like));
+            })
+            ->when($filters['status'] ?? null, fn ($q, $v) => $q->where('status_pendaftaran', $v))
+            ->when($filters['status_berkas'] ?? null, fn ($q, $v) => $q->where('status_berkas', $v))
+            ->when($filters['kelas'] ?? null, fn ($q, $v) => $q->where('kelompok_belajar', $v))
+            ->when($filters['jalur_daftar'] ?? null, fn ($q, $v) => $q->where('jalur_daftar', $v))
+            ->when($filters['gelombang_id'] ?? null, fn ($q, $v) => $q->where('gelombang_id', $v))
+            ->when($filters['tahun_ajaran_id'] ?? null, fn ($q, $v) => $q->where('tahun_ajaran_id', $v));
     }
 
     public function getRouteKeyName(): string

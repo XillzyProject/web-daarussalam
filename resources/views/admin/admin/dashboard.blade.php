@@ -9,6 +9,8 @@
         <p class="mt-1 text-gray-600">Selamat datang, {{ auth()->user()->nama }}!</p>
     </div>
 
+    @include('admin.partials.ppdb-stats')
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <div class="flex items-center">
