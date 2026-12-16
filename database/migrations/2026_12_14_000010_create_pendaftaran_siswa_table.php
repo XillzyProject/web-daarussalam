@@ -34,7 +34,10 @@ return new class extends Migration
             $table->enum('status_pendaftaran', ['menunggu_verifikasi', 'terverifikasi', 'diterima', 'ditolak'])->default('menunggu_verifikasi');
             $table->foreignId('verified_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->unsignedTinyInteger('is_active')->default(1);
+            // is_active PRIMARY soft-delete sentinel: 1 = live, NULL = soft-deleted.
+            // NULL (not 0) keeps the composite unique index permissive: MySQL treats
+            // NULLs as distinct, so several historical rows for the same NIK never collide.
+            $table->unsignedTinyInteger('is_active')->nullable()->default(1);
             $table->timestamps();
             $table->softDeletes();
 

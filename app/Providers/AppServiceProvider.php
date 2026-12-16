@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Policies\AdminPolicy;
 use App\Policies\KepsekPolicy;
 use Illuminate\Database\Connection;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -44,6 +47,14 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-curriculum-kepsek', [KepsekPolicy::class, 'manageCurriculum']);
         Gate::define('manage-facilities-kepsek', [KepsekPolicy::class, 'manageFacilities']);
         Gate::define('view-school-profile', [KepsekPolicy::class, 'viewSchoolProfile']);
+
+        // Shared public limiter: 30 requests/minute/IP across POST /daftar,
+        // POST /cek-status and GET /cek-status/token/{no} (FR-011, BB-13).
+        RateLimiter::for('public', function (Request $request) {
+            return Limit::perMinute(30)
+                ->by($request->ip())
+                ->response(fn () => response('Terlalu banyak permintaan. Silakan coba lagi nanti.', 429));
+        });
 
         // Default policy for User model
         Gate::policy(User::class, function (User $user, string $ability) {

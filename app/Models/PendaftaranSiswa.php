@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Observers\PendaftaranSiswaObserver;
 use App\Services\QuotaService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -52,6 +53,9 @@ class PendaftaranSiswa extends Model
 
     protected static function booted(): void
     {
+        // Register observer for is_active NULL on soft delete
+        static::observe(PendaftaranSiswaObserver::class);
+
         // restore() also fires saved, before Eloquent replaces the original attributes.
         static::saved(function (self $student) {
             $before = self::seat($student->getRawOriginal());

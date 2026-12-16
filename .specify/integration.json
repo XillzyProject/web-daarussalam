@@ -2,14 +2,14 @@
   "version": "1.5.1.dev0",
   "integration_state_schema": 1,
   "installed_integrations": [
-    "kilocode"
+    "hermes"
   ],
   "integration_settings": {
-    "kilocode": {
+    "hermes": {
       "script": "py",
-      "invoke_separator": "."
+      "invoke_separator": "-"
     }
   },
-  "integration": "kilocode",
-  "default_integration": "kilocode"
+  "integration": "hermes",
+  "default_integration": "hermes"
 }

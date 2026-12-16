@@ -4,6 +4,9 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Kepsek\DashboardController as KepsekDashboardController;
 use App\Http\Controllers\Kepsek\CmsSummaryController;
+use App\Http\Controllers\Public\PublicHomeController;
+use App\Http\Controllers\Public\PublicRegistrationController;
+use App\Http\Controllers\Public\PublicStatusController;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/auth.php';
@@ -15,29 +18,26 @@ require __DIR__.'/auth.php';
 // ============================================
 
 // Home page
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicHomeController::class, 'index'])->name('public.home');
 
-// Registration list (public view)
-Route::get('/daftar', function () {
-    abort(501, 'Public registration list - implemented by frontend team');
-})->name('public.daftar.index');
+// Registration form (public)
+Route::get('/daftar', [PublicRegistrationController::class, 'create'])->name('public.daftar.index');
 
-// Submit registration (public)
-Route::post('/daftar', function () {
-    abort(501, 'Public registration submit - implemented by frontend team');
-})->name('public.daftar.store');
+// Submit registration (public) - shared rate limit
+Route::post('/daftar', [PublicRegistrationController::class, 'store'])
+    ->name('public.daftar.store')
+    ->middleware('throttle:public');
 
-// Submit status check (public)
-Route::post('/cek-status', function () {
-    abort(501, 'Public status check submit - implemented by frontend team');
-})->name('public.cek-status.store');
+// Submit status check (public) - shared rate limit
+Route::post('/cek-status', [PublicStatusController::class, 'check'])
+    ->name('public.cek-status.store')
+    ->middleware('throttle:public');
 
-// Check registration by token (public)
-Route::get('/cek-status/token/{no}', function (string $no) {
-    abort(501, 'Public status check by token - implemented by frontend team');
-})->where('no', '[0-9]+')->name('public.cek-status.token');
+// Check registration by token (public) - shared rate limit
+Route::get('/cek-status/token/{no}', [PublicStatusController::class, 'token'])
+    ->where('no', '[A-Za-z0-9-]+')
+    ->name('public.cek-status.token')
+    ->middleware('throttle:public');
 
 // ============================================
 // ADMIN ROUTES (Operator TU - role: admin)
