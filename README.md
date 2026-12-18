@@ -54,7 +54,7 @@ Dibangun dengan:
 - Composer 2.x
 - MySQL 8.0+ (InnoDB)
 - Laravel 12.x
-- Node.js 18+ (untuk Vite, opsional)
+- Node.js 20.19+ (wajib untuk Vite 7)
 - Git 2.x
 
 ### Instalasi
@@ -64,7 +64,7 @@ Dibangun dengan:
 git clone <repository-url>
 cd web-daarussalam
 composer install
-npm install && npm run build  # opsional, untuk frontend assets
+npm install && npm run build  # wajib: aset Tailwind 4 + Vite
 
 # 2. Konfigurasi environment
 cp .env.example .env
@@ -177,7 +177,7 @@ app/
 
 database/
 ├── migrations/
-│   └── (12 file migrasi)
+│   └── (13 file migrasi: 12 tabel domain + 1 ALTER tahun_ajaran)
 └── seeders/
     ├── DatabaseSeeder.php
     ├── ProfilSekolahSeeder.php
@@ -199,23 +199,22 @@ resources/views/admin/
 └── kepsek/dashboard.blade.php
 
 tests/
+├── Pest.php
+├── TestCase.php
+├── Unit/ (1 file)
 └── Feature/
-    ├── Auth/
-    │   ├── LoginTest.php
-    │   ├── LogoutTest.php
-    │   ├── RoleMiddlewareTest.php
-    │   └── GuestTest.php
-    ├── Database/
-    │   ├── SchemaTest.php
-    │   ├── CompositeIndexTest.php
-    │   └── ForeignKeyTest.php
-    ├── Models/
-    │   ├── RelationshipTest.php
-    │   ├── SoftDeleteTest.php
-    │   └── ValidationTest.php
-    └── Seeders/
-        ├── ImmediateDataTest.php
-        └── DeferredDataTest.php
+    ├── Auth/ (4 file)
+    ├── Database/ (3 file)
+    ├── Models/ (3 file)
+    ├── Seeders/ (2 file)
+    └── Feature2/ (6 file)
+
+database/tests/
+├── Pest.php
+└── Feature/
+    ├── Feature2/ (6 file)
+    ├── Feature3/ (5 file)
+    └── Feature4/ (4 file)
 ```
 
 ---

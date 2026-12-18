@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-18T06:56:04.116Z",
+        "reason": "Font resmi paket v1 RA Daarussalam (satu-satunya woff2 di public/assets/fonts), ditetapkan DESIGN.md token --font-sans; konstitusi melarang paket/aset baru di luar spesifikasi"
+      }
+    ]
+  }
+}

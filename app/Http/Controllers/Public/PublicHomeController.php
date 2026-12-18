@@ -28,7 +28,7 @@ class PublicHomeController extends Controller
         // Get current open wave
         $gelombang = null;
         if ($tahunAjaran) {
-            $today = now()->format('Y-m-d');
+            $today = now('Asia/Jakarta')->format('Y-m-d');
             $gelombang = GelombangPpdb::where('tahun_ajaran_id', $tahunAjaran->id)
                 ->where('status_buka', true)
                 ->where('tanggal_mulai', '<=', $today)

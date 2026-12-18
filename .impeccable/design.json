@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T12:49:00+07:00",
+  "title": "Design System: RA Daarussalam PPDB",
+  "description": "Sistem informasi CMS (6 modul) dan PPDB/SPMB RA Daarussalam (12 tabel 3NF) — Portal Publik 4-tahap tanpa login + Dashboard Admin TU & Kepala Sekolah dengan tema warna primer Deep Purple sesuai permintaan klien",
+  "extensions": {
+    "tailwindThemeTokens": {
+      "--color-brand-primary": "#593B59",
+      "--color-brand-hover": "#4A2F4A",
+      "--color-brand-accent": "#765575",
+      "--color-brand-tint": "#F3EAF0",
+      "--color-accent-rose": "#C98F9B",
+      "--color-accent-rose-soft": "#F4E3E7",
+      "--color-surface-canvas": "#FBF5F0",
+      "--color-surface-card": "#FFFFFF",
+      "--color-text-primary": "#202A35",
+      "--color-text-muted": "#556270",
+      "--color-border-default": "#E8DDE2",
+      "--color-border-control": "#766B74",
+      "--color-status-success": "#1F6A3F",
+      "--color-status-info": "#1E4B7A",
+      "--color-status-warning": "#7D5000",
+      "--color-status-error": "#B42318",
+      "--font-sans": "\"Plus Jakarta Sans\", system-ui, sans-serif"
+    },
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Deep Purple",
+        "canonical": "#593B59",
+        "hover": "#4A2F4A",
+        "accent": "#765575",
+        "tint": "#F3EAF0",
+        "tonalRamp": [
+          "#FAF5F8",
+          "#F3EAF0",
+          "#E6D4E1",
+          "#D2B4CA",
+          "#B78EAD",
+          "#976E90",
+          "#765575",
+          "#593B59",
+          "#4A2F4A",
+          "#382238",
+          "#241524"
+        ]
+      },
+      "accentRose": {
+        "role": "accent",
+        "displayName": "Dusty Rose",
+        "canonical": "#C98F9B",
+        "soft": "#F4E3E7"
+      },
+      "background": {
+        "role": "background",
+        "displayName": "Warm Cream",
+        "canonical": "#FBF5F0"
+      },
+      "card": {
+        "role": "card",
+        "displayName": "White",
+        "canonical": "#FFFFFF"
+      },
+      "textPrimary": {
+        "role": "text-primary",
+        "displayName": "Deep Slate",
+        "canonical": "#202A35"
+      },
+      "textMuted": {
+        "role": "text-muted",
+        "displayName": "Muted Slate",
+        "canonical": "#556270"
+      },
+      "border": {
+        "role": "border",
+        "displayName": "Soft Mauve Border",
+        "canonical": "#E8DDE2",
+        "control": "#766B74"
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Semantic Red",
+        "canonical": "#B42318",
+        "softBg": "#FEECEB",
+        "tonalRamp": [
+          "#FEECEB",
+          "#FCDAD8",
+          "#F9B7B3",
+          "#F28B85",
+          "#E65C54",
+          "#D1382E",
+          "#B42318",
+          "#911B12",
+          "#71140D",
+          "#520E09",
+          "#330805"
+        ]
+      },
+      "success": {
+        "role": "success",
+        "displayName": "Semantic Green (Status Only)",
+        "canonical": "#1F6A3F",
+        "softBg": "#EAF6EE",
+        "tonalRamp": [
+          "#EAF6EE",
+          "#D1ECDA",
+          "#A5DBB8",
+          "#74C492",
+          "#47AA6E",
+          "#2C8C52",
+          "#1F6A3F",
+          "#175431",
+          "#114025",
+          "#0B2C19",
+          "#061A0E"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and main page titles",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "48px",
+          "weight": 700
+        }
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and card headings",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "24px",
+          "weight": 600
+        }
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles and modal headings",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "18px",
+          "weight": 500
+        }
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main prose and descriptions",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "16px",
+          "weight": 400
+        }
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels and table headers",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "14px",
+          "weight": 500
+        }
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Help text, error messages, timestamps, captions",
+        "font": "Plus Jakarta Sans, system-ui, sans-serif",
+        "properties": {
+          "size": "12px",
+          "weight": 400
+        }
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(32,42,53,0.06)",
+        "tailwind": "shadow-sm",
+        "purpose": "Dashboard stat cards and CMS module cards"
+      },
+      {
+        "name": "result-card",
+        "value": "0 4px 6px -1px rgba(32,42,53,0.1)",
+        "tailwind": "shadow-md",
+        "purpose": "Masked status lookup result card on /cek-status"
+      },
+      {
+        "name": "form-card",
+        "value": "0 10px 15px -3px rgba(32,42,53,0.12)",
+        "tailwind": "shadow-lg",
+        "purpose": "Central multi-step registration form card on /daftar"
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgba(89,59,89,0.22)",
+        "tailwind": "ring-2 ring-brand-primary/25",
+        "purpose": "Deep Purple input focus ring indicator"
+      }
+    ],
+    "breakpoints": {
+      "mobile": {
+        "min": 0,
+        "max": 639,
+        "description": "Single column layout, mobile-first"
+      },
+      "tablet": {
+        "min": 640,
+        "max": 1023,
+        "description": "Two column where appropriate"
+      },
+      "desktop": {
+        "min": 1024,
+        "description": "Full layout with multi-column grids"
+      }
+    },
+    "touchTargets": {
+      "minWidth": "44px",
+      "minHeight": "44px",
+      "appliesTo": [
+        "buttons",
+        "links",
+        "form-controls",
+        "pagination",
+        "filter-selects"
+      ]
+    },
+    "motion": {
+      "transitionDuration": "150ms-200ms",
+      "easing": "ease-in-out",
+      "respect": "prefers-reduced-motion",
+      "components": [
+        "buttons",
+        "cards",
+        "navigation",
+        "alerts"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action button using Deep Purple (#593B59) and hover (#4A2F4A) via Tailwind CSS 4.0 @theme tokens, with 44px minimum touch height",
+      "html": "<button type=\"button\" class=\"btn btn-primary\">Lanjut</button>",
+      "tailwindClasses": "inline-flex items-center justify-center min-h-[44px] px-6 py-2 text-sm font-medium text-white bg-brand-primary border border-transparent rounded-md hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:ring-offset-2 transition-colors duration-150"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button using Soft Purple Tint (#F3EAF0) and Deep Purple text with 44px minimum touch height",
+      "html": "<button type=\"button\" class=\"btn btn-secondary\">Kembali</button>",
+      "tailwindClasses": "inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-sm font-medium text-brand-primary bg-brand-tint border border-accent-rose rounded-md hover:bg-border-default focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:ring-offset-2 transition-colors duration-150"
+    },
+    {
+      "name": "Step Indicator",
+      "kind": "custom",
+      "description": "Circular progress indicator for 4-step registration (/daftar) with Deep Purple active state and WCAG AA/AAA compliant inactive state (text #4A4449 on #E8DDE2, contrast 7.17:1)",
+      "html": "<div class=\"step-indicator flex justify-center gap-4 mb-8\"><div class=\"step-dot flex flex-col items-center\" data-step=\"1\"><div class=\"w-10 h-10 flex items-center justify-center rounded-full bg-[#E8DDE2] text-[#4A4449] text-sm font-medium\">1</div><span class=\"text-xs text-[#4A4449] mt-1\">Data Anak</span></div></div>",
+      "tailwindClasses": "flex justify-center gap-4 mb-8; step-dot-circle: w-10 h-10 flex items-center justify-center rounded-full bg-[#E8DDE2] text-[#4A4449] text-sm font-medium transition-all duration-150; step-dot-label: text-xs text-[#4A4449] mt-1; step-dot.active: bg-brand-primary text-white; step-dot.completed: bg-status-success text-white"
+    },
+    {
+      "name": "Form Card",
+      "kind": "card",
+      "description": "Central wrapper for /daftar and /cek-status forms constrained to max-w-3xl with Deep Purple header, supporting usia >= 48 bulan per 1 Juli (tanpa batas atas) dan pilihan Kelompok A/B fleksibel",
+      "html": "<div class=\"form-card\"><header><h1>Formulir Pendaftaran Online</h1></header><form>...</form></div>",
+      "tailwindClasses": "bg-white rounded-lg shadow-lg border border-border-default max-w-3xl mx-auto overflow-hidden; header: bg-brand-primary text-white px-6 py-5 text-center; body: p-6 sm:p-8"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "description": "Standard form input with Deep Purple focus ring, 44px touch height, and inline validation error border",
+      "html": "<input type=\"text\" name=\"nama_lengkap\" class=\"form-control\" required>",
+      "tailwindClasses": "w-full min-h-[44px] px-3 py-2 text-sm text-text-primary bg-white border border-border-control rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:border-brand-primary transition-colors duration-150; error: border-status-error focus:ring-status-error/20"
+    },
+    {
+      "name": "Error Message",
+      "kind": "custom",
+      "description": "Inline validation error message displayed below form fields",
+      "html": "<p class=\"error-message\" id=\"err_nama_lengkap\">Field ini wajib diisi</p>",
+      "tailwindClasses": "mt-1 text-xs text-[#B42318]"
+    },
+    {
+      "name": "Alert Box",
+      "kind": "custom",
+      "description": "Full-width alert for form-level errors or server rejections (e.g., quota full, duplicate NIK, age < 48 months)",
+      "html": "<div class=\"alert alert-error\" role=\"alert\"><ul><li>Pesan kesalahan validasi</li></ul></div>",
+      "tailwindClasses": "p-4 mb-5 text-sm text-[#B42318] bg-[#FEECEB] border border-[#F5C2C0] rounded-lg"
+    },
+    {
+      "name": "Home Page CMS",
+      "kind": "page",
+      "description": "Public landing page (/) constrained to max-w-6xl on Warm Cream canvas displaying Soft Purple Tint hero section, active wave & class quota status, and 6 CMS modules",
+      "html": "<div class=\"home-page max-w-6xl mx-auto\"><section class=\"hero\"></section><div class=\"modules grid\">...</div></div>",
+      "tailwindClasses": "max-w-6xl mx-auto px-4; hero: bg-brand-tint border-b border-border-default py-12; modules: grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+    },
+    {
+      "name": "Result Card",
+      "kind": "card",
+      "description": "Masked status lookup result card on /cek-status (verified via NIK Anak + 4 digit terakhir No. HP, compliant with UU 27/2022 PDP; displays plain Deep Purple registration token badge without requiring a QR library)",
+      "html": "<div class=\"result-card\"><div class=\"token-badge\">PPDB-2027-00001</div><span class=\"status-badge status-terverifikasi\">Terverifikasi</span></div>",
+      "tailwindClasses": "bg-white rounded-lg shadow-md border border-border-default max-w-3xl mx-auto p-6; token-badge: inline-flex items-center px-3 py-1.5 text-base font-mono font-semibold bg-brand-tint text-brand-primary border border-accent-rose rounded-md"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "badge",
+      "description": "Consistent semantic status indicator for pendaftaran_siswa.status_pendaftaran (menunggu_verifikasi, terverifikasi, diterima, ditolak)",
+      "html": "<span class=\"status-badge status-terverifikasi\">Terverifikasi</span>",
+      "tailwindClasses": "base: inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; menunggu_verifikasi: bg-[#FDF4E3] text-[#7D5000]; terverifikasi: bg-[#EAF2FA] text-[#1E4B7A]; diterima: bg-[#EAF6EE] text-[#1F6A3F]; ditolak: bg-[#FEECEB] text-[#B42318]"
+    },
+    {
+      "name": "Dashboard Stat Card",
+      "kind": "card",
+      "description": "Statistic tile used on Admin TU and Kepsek dashboards (max-w-7xl) with Deep Purple icon tint, covering quota Kelas A/B, status pendaftaran, per_status_berkas breakdown, and two separate money figures (Total Diterima vs Total Terverifikasi)",
+      "html": "<div class=\"stat-card\"><div class=\"stat-icon\">...</div><div class=\"stat-content\"><dt>Sisa Kuota Kelas A</dt><dd>24 / 25</dd></div></div>",
+      "tailwindClasses": "bg-white border border-border-default rounded-lg shadow-sm p-5 flex items-center gap-4; stat-icon: w-10 h-10 flex items-center justify-center rounded-lg bg-brand-tint text-brand-primary; stat-content: flex-1 min-w-0; dt: text-xs font-medium text-text-muted truncate; dd: text-xl font-semibold text-text-primary"
+    },
+    {
+      "name": "Table Pendaftar + Filter",
+      "kind": "table",
+      "description": "Primary operational table on Admin TU and Kepsek dashboards (max-w-7xl) with search (token/nama/NIK), filters (gelombang, kelas, jalur, status berkas, status pendaftaran), and pagination. For Kepsek, the Aksi column remains visible solely for the 'Lihat Detail' link (leading to the exclusive diterima/class approval action), while Admin write/delete actions are hidden.",
+      "html": "<div class=\"table-container\"><div class=\"filter-bar\">...</div><table class=\"data-table\"><thead><tr><th>Token</th><th>Nama Anak</th><th>Kelas</th><th>Gelombang</th><th>Jalur</th><th>Berkas</th><th>Bayar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>...</tbody></table></div>",
+      "tailwindClasses": "max-w-7xl mx-auto; filter-bar: flex flex-wrap gap-3 mb-4; table: w-full text-left text-sm border border-border-default rounded-lg overflow-hidden; th: bg-brand-tint/60 px-4 py-3 text-xs font-medium text-text-primary uppercase tracking-wider; td: px-4 py-3 border-t border-border-default; tr-hover: hover:bg-surface-canvas"
+    },
+    {
+      "name": "Role Mode Indicator (Kepala Sekolah)",
+      "kind": "badge",
+      "description": "Navigation badge distinguishing Kepsek's read-only pages ('Mode Baca' on CMS summaries and payment records) from applicant pages where Kepsek holds the single approval write action ('Akses Pimpinan')",
+      "html": "<span class=\"role-mode-badge\">Mode Baca</span>",
+      "tailwindClasses": "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-brand-tint text-brand-primary border border-accent-rose"
+    }
+  ],
+  "narrative": {
+    "northStar": "Hangat, Ramah Keluarga & Berwibawa (Identitas Ungu RA Daarussalam)",
+    "overview": "Desain CMS dan PPDB/SPMB RA Daarussalam menyatukan Portal Publik dan Dashboard Admin TU/Kepala Sekolah menggunakan Tailwind CSS 4.0 + Vite dengan warna primer Deep Purple (#593B59), aksen Dusty Rose (#C98F9B), latar Warm Cream (#FBF5F0), dan font Plus Jakarta Sans sesuai permintaan klien, tetap menjaga 100% aturan bisnis 12 tabel 3NF dan 197 pengujian Pest.",
+    "keyCharacteristics": [
+      "Warna primer Deep Purple (#593B59) sesuai permintaan klien dan seragam resmi RA Daarussalam; hijau hanya untuk status semantik sukses/diterima",
+      "Tailwind CSS 4.0 (@theme tokens) + Vite build (wajib npm run build sebelum deploy shared hosting)",
+      "Multi-step form 4 tahap dengan indikator progres visual ungu dan pilihan Kelas A/B fleksibel (usia >= 48 bulan per 1 Juli tanpa batas atas)",
+      "Cek status tersamarkan UU PDP (NIK Anak + 4 digit terakhir No. HP) tanpa ekspos data sensitif",
+      "Dashboard statistik lengkap termasuk breakdown per_status_berkas serta 2 metrik keuangan terpisah (Total Diterima vs Total Terverifikasi)",
+      "Pemisahan UI peran Admin TU vs Kepala Sekolah sesuai Gate/Policy (Aksi 'Lihat Detail' tetap tampil bagi Kepsek untuk pengesahan diterima)",
+      "Responsif mobile-first dengan touch target minimal 44px x 44px dan kontras WCAG AA"
+    ],
+    "dos": [
+      "Do use Deep Purple (#593B59 / bg-brand-primary) and hover (#4A2F4A / bg-brand-hover) for primary actions, headers, and focus rings",
+      "Do reserve green (#1F6A3F / #EAF6EE) strictly for semantic success states (completed step, status diterima)",
+      "Do show 4-step progress clearly using WCAG AA/AAA compliant inactive text (#4A4449 on #E8DDE2)",
+      "Do keep the 'Aksi' column on Kepsek's applicant table for the 'Lihat Detail' link while hiding Admin-only write/delete buttons",
+      "Do display Total Diterima and Total Terverifikasi as two distinct financial cards on the dashboard alongside per_status_berkas",
+      "Do ensure minimal 44px x 44px touch targets on mobile and run npm run build before uploading to shared hosting"
+    ],
+    "donts": [
+      "Don't use green as primary brand color or indigo utility classes (use Deep Purple brand tokens and defined semantic colors)",
+      "Don't add an upper age limit (e.g. max 6 years) or lock Kelas A/B selection by age in the registration form",
+      "Don't expose NIK utuh, No. KK, or soft-deleted records on /cek-status, and don't add QR code packages outside project scope",
+      "Don't place form fields outside the max-w-3xl card container or hide inline validation errors",
+      "Don't modify backend routes, rate limiter thresholds, or Blade variable contracts required by the 197 Pest tests"
+    ]
+  }
+}
