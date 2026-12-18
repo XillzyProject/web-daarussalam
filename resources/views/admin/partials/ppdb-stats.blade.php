@@ -1,5 +1,10 @@
 @if (! $stats)
-    <div class="p-4 bg-[#FDF4E3] border border-[#F0D9A8] rounded-lg text-sm text-[#7D5000]">Belum ada tahun ajaran aktif.</div>
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#FDF4E3] border border-[#F0D9A8] rounded-lg text-sm text-[#7D5000]">
+        <span>Belum ada tahun ajaran aktif.</span>
+        @if (auth()->user()->isAdmin())
+            <a href="{{ route('admin.tahun-ajaran.index') }}" class="inline-flex min-h-[44px] items-center rounded-md border border-[#E8DDE2] bg-brand-tint px-4 font-semibold text-brand-primary hover:bg-[#E8DDE2]">Atur Tahun Ajaran</a>
+        @endif
+    </div>
 @else
     <section class="bg-surface-card p-5 sm:p-6 rounded-lg shadow-sm border border-border-default">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-5">

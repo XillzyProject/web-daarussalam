@@ -40,49 +40,45 @@
     </div>
 </div>
 
-@if (session('success'))
-    <div role="status" class="mb-4 p-4 rounded-lg text-sm bg-[#EAF6EE] border border-[#BFE3CC] text-[#1F6A3F]">{{ session('success') }}</div>
-@endif
-
-<form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="mb-5 p-4 grid grid-cols-2 md:grid-cols-4 gap-3 bg-surface-card rounded-lg shadow-sm border border-border-default">
+<form method="GET" action="{{ route('admin.pendaftaran.index') }}" class="mb-5 p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-surface-card rounded-lg shadow-sm border border-border-default">
     <input type="search" name="q" aria-label="Cari nama, nomor pendaftaran, atau NIK" value="{{ $filters['q'] ?? '' }}" placeholder="Nama / No. Pendaftaran / NIK"
-           class="col-span-2 min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
-    <select name="tahun_ajaran_id" aria-label="Filter tahun ajaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+           class="sm:col-span-2 min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
+    <select name="tahun_ajaran_id" aria-label="Filter tahun ajaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua tahun ajaran</option>
         @foreach ($daftarTahun as $tahun)
             <option value="{{ $tahun->id }}" @selected(($filters['tahun_ajaran_id'] ?? '') == $tahun->id)>{{ $tahun->nama_tahun }}</option>
         @endforeach
     </select>
-    <select name="gelombang_id" aria-label="Filter gelombang" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+    <select name="gelombang_id" aria-label="Filter gelombang" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua gelombang</option>
         @foreach ($daftarGelombang as $gelombang)
             <option value="{{ $gelombang->id }}" @selected(($filters['gelombang_id'] ?? '') == $gelombang->id)>{{ $gelombang->nama_gelombang }}</option>
         @endforeach
     </select>
-    <select name="kelas" aria-label="Filter kelas" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+    <select name="kelas" aria-label="Filter kelas" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua kelas</option>
         <option value="A" @selected(($filters['kelas'] ?? '') === 'A')>Kelas A</option>
         <option value="B" @selected(($filters['kelas'] ?? '') === 'B')>Kelas B</option>
     </select>
-    <select name="jalur_daftar" aria-label="Filter jalur pendaftaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+    <select name="jalur_daftar" aria-label="Filter jalur pendaftaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua jalur</option>
         <option value="online" @selected(($filters['jalur_daftar'] ?? '') === 'online')>Online</option>
         <option value="offline" @selected(($filters['jalur_daftar'] ?? '') === 'offline')>Offline</option>
     </select>
-    <select name="status_berkas" aria-label="Filter status berkas" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+    <select name="status_berkas" aria-label="Filter status berkas" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua status berkas</option>
         <option value="belum_dicek" @selected(($filters['status_berkas'] ?? '') === 'belum_dicek')>Belum dicek</option>
         <option value="kurang_berkas" @selected(($filters['status_berkas'] ?? '') === 'kurang_berkas')>Kurang berkas</option>
         <option value="lengkap" @selected(($filters['status_berkas'] ?? '') === 'lengkap')>Lengkap</option>
     </select>
-    <select name="status" aria-label="Filter status pendaftaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25">
+    <select name="status" aria-label="Filter status pendaftaran" class="min-h-[44px] px-3 py-2 text-sm rounded-md border border-border-control bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary">
         <option value="">Semua status pendaftaran</option>
         <option value="menunggu_verifikasi" @selected(($filters['status'] ?? '') === 'menunggu_verifikasi')>Menunggu verifikasi</option>
         <option value="terverifikasi" @selected(($filters['status'] ?? '') === 'terverifikasi')>Terverifikasi</option>
         <option value="diterima" @selected(($filters['status'] ?? '') === 'diterima')>Diterima</option>
         <option value="ditolak" @selected(($filters['status'] ?? '') === 'ditolak')>Ditolak</option>
     </select>
-    <div class="col-span-2 md:col-span-4 flex flex-wrap gap-2">
+    <div class="sm:col-span-2 md:col-span-4 flex flex-wrap gap-2">
         <button type="submit" class="min-h-[44px] px-5 text-sm font-semibold rounded-md bg-brand-primary text-white hover:bg-brand-hover">Terapkan filter</button>
         <a href="{{ route('admin.pendaftaran.index') }}" class="inline-flex items-center min-h-[44px] px-4 text-sm rounded-md bg-brand-tint text-brand-primary border border-accent-rose hover:bg-[#E8DDE2]">Reset</a>
     </div>
@@ -125,7 +121,7 @@
                         <span class="inline-block px-2 py-1 rounded-full text-xs whitespace-nowrap {{ $badgeStatus[$row->status_pendaftaran] ?? $badgeNetral }}">{{ ucfirst(str_replace('_', ' ', $row->status_pendaftaran)) }}</span>
                     </td>
                     <td class="px-3 py-3 text-right whitespace-nowrap">
-                        <a href="{{ route('admin.pendaftaran.show', $row->no_pendaftaran) }}" class="inline-flex items-center min-h-[44px] px-2 font-medium text-brand-primary hover:underline">Lihat Detail</a>
+                        <a href="{{ route('admin.pendaftaran.show', $row->no_pendaftaran) }}" class="inline-flex items-center min-h-[44px] px-2 font-medium text-brand-primary underline underline-offset-2 hover:no-underline">Lihat Detail</a>
                         @if (auth()->user()->isAdmin())
                             <a href="{{ route('admin.pendaftaran.edit', $row->no_pendaftaran) }}" class="inline-flex items-center min-h-[44px] px-2 text-text-muted hover:text-brand-primary hover:underline">Ubah</a>
                             <form method="POST" action="{{ route('admin.pendaftaran.destroy', $row->no_pendaftaran) }}" class="inline"
@@ -137,11 +133,11 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="9" class="px-3 py-6 text-center text-text-muted">Belum ada data pendaftar untuk filter ini.</td></tr>
+                <tr><td colspan="9" class="px-3 py-8 text-center text-text-muted">Belum ada data pendaftar untuk filter ini.</td></tr>
             @endforelse
         </tbody>
     </table>
 </div>
 
-<div class="mt-4">{{ $pendaftaran->links() }}</div>
+{{ $pendaftaran->links('admin.partials.pagination') }}
 @endsection

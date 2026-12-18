@@ -9,18 +9,18 @@
             font-size: 8px;
             line-height: 1.3;
             margin: 15px;
-            color: #333;
+            color: #202A35;
         }
         .header {
             text-align: center;
             margin-bottom: 15px;
-            border-bottom: 2px solid #2563EB;
+            border-bottom: 2px solid #593B59;
             padding-bottom: 8px;
         }
         .header h1 {
             margin: 0;
             font-size: 16px;
-            color: #1E40AF;
+            color: #4A2F4A;
         }
         .header p {
             margin: 3px 0;
@@ -32,18 +32,18 @@
             font-size: 7.5px;
         }
         th, td {
-            border: 1px solid #BFDBFE;
+            border: 1px solid #E8DDE2;
             padding: 3px 4px;
             text-align: left;
         }
         th {
-            background-color: #DBEAFE;
-            color: #1E40AF;
+            background-color: #F3EAF0;
+            color: #4A2F4A;
             font-weight: bold;
             text-align: center;
         }
         tr:nth-child(even) {
-            background-color: #F0F9FF;
+            background-color: #FBF5F0;
         }
         .center {
             text-align: center;
@@ -52,13 +52,13 @@
             margin-top: 15px;
             text-align: right;
             font-size: 8px;
-            color: #6B7280;
+            color: #556270;
         }
         .summary {
             margin-top: 10px;
             font-size: 9px;
             font-weight: bold;
-            color: #1E40AF;
+            color: #4A2F4A;
         }
         @page {
             margin: 10mm;

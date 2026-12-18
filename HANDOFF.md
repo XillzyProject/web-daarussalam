@@ -20,7 +20,13 @@
   - 4 view publik (`home`, `daftar`, `cek-status`, `token`) ditulis ulang dengan utility Tailwind + `@vite`; inline CSS hijau & CDN dihapus. Beranda kini punya section `#cek-status` (form `POST /cek-status`, error validasi `back()` + `@error`, tautan nav `#cek-status`), kontainer token `max-w-3xl`. Nama `route()`, atribut `name`, action form, teks validasi tidak diubah.
   - `tests/TestCase.php`: `$this->withoutVite()` agar tes tidak bergantung manifest build.
   - Terverifikasi di peramban (`php artisan serve` port 8123): beranda, anchor `#cek-status`, submit tidak valid → redirect `/` dengan daftar error, `/daftar` 4 tahap + validasi klien.
-- **Fitur 5 — UI Polish Gelombang 2 (Back-Office `resources/views/admin/`) — selesai, menunggu commit:**
+- **Fitur 5 — UI Polish Gelombang 3 (bugfix, PDF, audit) — selesai, menunggu commit:**
+  - **P0 layout**: `admin/tahun-ajaran/index.blade.php` & `admin/gelombang/index.blade.php` sebelumnya dirender tanpa `@extends('admin.layouts.app')` (HTML mentah tanpa nav/kontainer); kini dibungkus layout + `@section('title')`/`@section('content')`.
+  - PDF 3 template (`exports/registration-form`, `exports/registration-list`, `admin/exports/pembayaran-rekap`) dipetakan ke Deep Purple (0 sisa biru `#2563EB`/`#1E40AF`/`#DBEAFE`/`#BFDBFE`/`#F0F9FF`, 0 `#333`); tetap CSS inline tanpa `@vite`, `registration-form` tetap **1 halaman A4** (diverifikasi via PdfExportService: 882 kB/1 hlm, list 880 kB/1 hlm, rekap 878 kB/1 hlm).
+  - Aksesibilitas: `focus:ring-brand-primary/25` (kontras 1,54:1 pada putih) → `focus:ring-brand-primary` penuh di 14 view; checkbox CMS dikecualikan dari aturan 44px; checkbox gelombang `h-4`→`h-5`; step dot `/daftar` `h-9`→`h-11` (44px) + judul tahap menjadi "Langkah N dari 4: …".
+  - Bugfix visual: `<select>` ber-`@disabled` di `pendaftaran/form` diberi gaya disabled; filter `pendaftaran/index` `grid-cols-2`→`grid-cols-1 sm:grid-cols-2 md:grid-cols-4` (tidak terpotong di 375 px); "Lihat Detail" selalu bergaris bawah; empty state `ppdb-stats` + CTA "Atur Tahun Ajaran" (khusus Admin TU) dan `pembayaran/rekap` `py-8`; menu dasbor "Kelola Pembayaran" diarahkan ke `admin.pembayaran.rekap` (sebelumnya salah ke `admin.pendaftaran.index`); duplikasi label "PPDB …" di beranda dihapus; nilai token `break-words` agar NIK/No. HP panjang tidak meluber.
+  - **Backlog audit (sengaja TIDAK diubah karena terkunci tes):** enum mentah `belum_dicek` (`ReportingDashboardAccessTest:72`) dan `pembayaran_1` (`PendaftaranManagementTest:112`) wajib tetap tampil; label filter cukup `aria-label`; total rekap di dalam area scroll tabel dibiarkan.
+- **Fitur 5 — UI Polish Gelombang 2 (Back-Office `resources/views/admin/`) — selesai & ter-commit (`c1aca90`):**
   - `admin/layouts/app.blade.php`: CDN Tailwind dihapus → `@vite`, token Deep Purple, pill peran, nav memakai `route()` (bug lama `/admin/pembayaran/rekap` → `route('admin.pembayaran.rekap')`).
   - `admin/auth/login.blade.php`, dasbor Admin TU & Kepala Sekolah, `kepsek/cms/index`, `partials/ppdb-stats`, `pendaftaran/{index,show,create,edit,form}`, `pembayaran/rekap`, `profil-sekolah/cms/{list,form}` dimigrasikan; tidak ada lagi `indigo-*` maupun CDN di `resources/views` (kecuali `welcome.blade.php` bawaan Laravel yang tidak dirutekan).
   - D1: kolom **Bayar** memakai accessor computed `status_bayar` di `App\Models\PendaftaranSiswa` (nilai `belum_bayar`/`cicilan`/`lunas` dari relasi `pembayaran` + `tahunAjaran->total_biaya`; bukan kolom fisik DB, menjaga 3NF). `PendaftaranController@index` menambah `'pembayaran'` di `with([...])` agar tidak N+1. NIK jadi sub-teks `font-mono text-xs` di bawah Nama Anak.
@@ -35,15 +41,15 @@
 - **Hermes & Remote Telegram:** Terhubung ke `agentrouter.org` (`custom:AgentRouter_openai`, model `deepseek-v4.1-flash`) dan `Hermes_Gateway` aktif sebagai Windows Scheduled Task.
 
 ### Belum Dikerjakan
-- **Fitur 5 — UI Polish Gelombang 2:** selesai, tinggal `git commit` di cabang `ui-polish` (belum di-push).
+- **Fitur 5 — UI Polish Gelombang 3:** selesai & tervalidasi (`npm run build` + **197 passed / 1.055 assertions**), tinggal `git commit` di `ui-polish`.
 - **Publikasi & Evaluasi Akhir:** *Smoke test* menyeluruh di peramban, *deployment* ke *shared hosting* + SSL, eksekusi 16 skenario Black Box (`BB-01` s.d. `BB-16`), dan UAT Google Form (2 internal + 10 orang tua).
 
 ---
 
 ## 2. Langkah Berikutnya (Prioritas Eksekusi Sekarang)
 
-1. **Commit Gelombang 2 (menunggu persetujuan user):** build & tes sudah hijau (197 passed / 1.055 assertions), peramban kedua peran sudah dicek; sisa `git commit` di `ui-polish` lalu cek tampilan mobile fisik Gelombang 1 & 2.
-2. **Setelah Gelombang 2 ter-commit:** lanjut ke Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
+1. **Commit Gelombang 3 (menunggu persetujuan user):** seluruh perubahan murni view/PDF; build + 197 tes hijau. Setelah commit, cek tampilan mobile fisik Gelombang 1–3.
+2. **Setelah Gelombang 3 ter-commit:** lanjut ke Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
 
 ---
 

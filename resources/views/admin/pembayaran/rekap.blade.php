@@ -44,7 +44,7 @@
                     <td class="px-3 py-3">{{ optional($bayar->tanggal_bayar)->format('d-m-Y') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="px-3 py-6 text-center text-text-muted">Belum ada pembayaran pada tahun ajaran aktif.</td></tr>
+                <tr><td colspan="6" class="px-3 py-8 text-center text-text-muted">Belum ada pembayaran pada tahun ajaran aktif.</td></tr>
             @endforelse
         </tbody>
         @if ($pembayaran->count())

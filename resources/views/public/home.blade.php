@@ -54,8 +54,7 @@
 
                 @if ($tahun_ajaran)
                     <div class="mt-6 text-sm text-text-muted">
-                        <p class="font-semibold text-brand-primary">PPDB {{ $tahun_ajaran->nama_tahun }}</p>
-                        <p class="mt-1">
+                        <p class="">
                             @if ($gelombang)
                                 {{ $gelombang->nama_gelombang }} dibuka {{ $tanggal($gelombang->tanggal_mulai) }}&ndash;{{ $tanggal($gelombang->tanggal_selesai) }}
                             @else
@@ -216,7 +215,7 @@
 
                         <div>
                             <label for="nik_anak" class="block text-sm font-medium">NIK Anak <span class="text-status-error" aria-hidden="true">*</span></label>
-                            <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" autocomplete="off" value="{{ old('nik_anak') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25" @error('nik_anak') aria-invalid="true" @enderror>
+                            <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" autocomplete="off" value="{{ old('nik_anak') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary" @error('nik_anak') aria-invalid="true" @enderror>
                             <p class="mt-1 text-xs text-text-muted">Nomor Induk Kependudukan 16 digit</p>
                             @error('nik_anak')
                                 <p class="mt-1 text-xs text-status-error">{{ $message }}</p>
@@ -225,7 +224,7 @@
 
                         <div>
                             <label for="no_hp_wa_last4" class="block text-sm font-medium">4 Digit Terakhir No. HP <span class="text-status-error" aria-hidden="true">*</span></label>
-                            <input type="text" name="no_hp_wa_last4" id="no_hp_wa_last4" required maxlength="4" minlength="4" inputmode="numeric" placeholder="Contoh: 7890" autocomplete="off" value="{{ old('no_hp_wa_last4') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25" @error('no_hp_wa_last4') aria-invalid="true" @enderror>
+                            <input type="text" name="no_hp_wa_last4" id="no_hp_wa_last4" required maxlength="4" minlength="4" inputmode="numeric" placeholder="Contoh: 7890" autocomplete="off" value="{{ old('no_hp_wa_last4') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary" @error('no_hp_wa_last4') aria-invalid="true" @enderror>
                             <p class="mt-1 text-xs text-text-muted">4 digit terakhir nomor HP/WA yang terdaftar</p>
                             @error('no_hp_wa_last4')
                                 <p class="mt-1 text-xs text-status-error">{{ $message }}</p>

@@ -33,7 +33,9 @@
 - [x] Satukan layout Admin TU & Kepala Sekolah ke Tailwind CSS 4.0 + Vite dengan tema Deep Purple (`#593B59`): `admin/layouts/app.blade.php` (CDN dihapus, `@vite`, nav + pill peran), `admin/auth/login.blade.php`, dasbor Admin TU & Kepsek, CMS Kepsek, `pendaftaran/{index,show,create,edit,form}`, `pembayaran/rekap` — 0 `indigo-*` dan 0 CDN.
 - [x] Rapikan kartu statistik dasbor (kuota A/B, status pendaftaran, `per_status_berkas`, **Total Diterima**, **Total Terverifikasi**).
 - [x] Rapikan tabel pendaftar & filter: kolom **Bayar** (badge dari accessor `status_bayar` di model, controller tak diubah), NIK sub-teks font-mono, **Aksi → Lihat Detail** tetap tampil untuk Kepala Sekolah; badge **Mode Baca** (CMS/pembayaran) dan **Akses Pimpinan** (daftar/rincian pendaftar).
-- [ ] Verifikasi Gelombang 2: `npm run build` sukses, `php artisan test` tetap **197 passed**, uji login kedua peran di peramban (selesai) — sisa: `git commit`.
+- [x] Verifikasi Gelombang 2: `npm run build` sukses, `php artisan test` tetap **197 passed**, uji login kedua peran di peramban — ter-commit `c1aca90`.
+- [x] **Gelombang 3 (bugfix & audit):** P0 — `tahun-ajaran/index` & `gelombang/index` dibungkus `admin.layouts.app` (sebelumnya HTML mentah tanpa nav); PDF form/list/rekap diwarnai Deep Purple (tetap 1 halaman A4, tanpa `@vite`); focus ring `brand-primary/25`→penuh (kontras ≥3:1) di 14 view; step dot `/daftar` 44 px + judul "Langkah N dari 4"; filter pendaftar responsif 1/2/4 kolom; disabled select, empty state, CTA "Atur Tahun Ajaran", menu "Kelola Pembayaran" → `admin.pembayaran.rekap`.
+- [ ] Verifikasi Gelombang 3: `npm run build` + `php artisan test` **197 passed (1.055 assertions)** — selesai; sisa: `git commit` (menunggu persetujuan user).
 
 ---
 

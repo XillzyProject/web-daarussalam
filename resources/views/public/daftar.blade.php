@@ -9,7 +9,7 @@
 <body>
     @php
         $labelCls = 'block text-sm font-medium';
-        $inputCls = 'mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25 [&.error]:border-status-error';
+        $inputCls = 'mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary [&.error]:border-status-error';
         $errCls = 'error-message mt-1 hidden text-xs text-status-error [&.visible]:block';
         $btnPrimary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-brand-primary px-6 py-2 font-semibold text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60';
         $btnSecondary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-accent-rose bg-brand-tint px-4 py-2 font-semibold text-brand-primary hover:bg-[#E8DDE2]';
@@ -51,7 +51,7 @@
                     @foreach (['Data Anak', 'Data Ayah', 'Data Ibu', 'Alamat & Berkas'] as $i => $label)
                         <li class="flex flex-1 items-start gap-1 sm:gap-2">
                             <div class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                                <div class="step-dot flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8DDE2] text-sm font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white [&.active+span]:font-semibold [&.active+span]:text-brand-primary" data-step="{{ $i + 1 }}" data-label="{{ $label }}">{{ $i + 1 }}</div>
+                                <div class="step-dot flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8DDE2] text-sm font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white [&.active+span]:font-semibold [&.active+span]:text-brand-primary" data-step="{{ $i + 1 }}" data-label="{{ $label }}">{{ $i + 1 }}</div>
                                 <span class="text-[11px] leading-tight text-text-muted sm:text-xs">{{ $label }}</span>
                             </div>
                             @unless ($loop->last)
@@ -66,7 +66,7 @@
 
                     <!-- Step 1: Data Anak -->
                     <div class="step active space-y-5 [&.active]:block" data-step="1">
-                        <h3 class="{{ $stepTitle }}">Tahap 1: Data Calon Peserta Didik</h3>
+                        <h3 class="{{ $stepTitle }}">Langkah 1 dari 4: Data Calon Peserta Didik</h3>
 
                         <div>
                             <label for="kelompok_belajar" class="{{ $labelCls }}">Kelas <span class="text-status-error" aria-hidden="true">*</span></label>
@@ -169,7 +169,7 @@
 
                     <!-- Step 2: Data Ayah -->
                     <div class="step hidden space-y-5 [&.active]:block" data-step="2">
-                        <h3 class="{{ $stepTitle }}">Tahap 2: Data Ayah Kandung</h3>
+                        <h3 class="{{ $stepTitle }}">Langkah 2 dari 4: Data Ayah Kandung</h3>
 
                         <div>
                             <label for="nik_ayah" class="{{ $labelCls }}">NIK Ayah <span class="text-status-error" aria-hidden="true">*</span></label>
@@ -211,7 +211,7 @@
 
                     <!-- Step 3: Data Ibu -->
                     <div class="step hidden space-y-5 [&.active]:block" data-step="3">
-                        <h3 class="{{ $stepTitle }}">Tahap 3: Data Ibu Kandung</h3>
+                        <h3 class="{{ $stepTitle }}">Langkah 3 dari 4: Data Ibu Kandung</h3>
 
                         <div>
                             <label for="nik_ibu" class="{{ $labelCls }}">NIK Ibu <span class="text-status-error" aria-hidden="true">*</span></label>
@@ -253,7 +253,7 @@
 
                     <!-- Step 4: Alamat & Berkas -->
                     <div class="step hidden space-y-5 [&.active]:block" data-step="4">
-                        <h3 class="{{ $stepTitle }}">Tahap 4: Alamat &amp; Kontak Orang Tua</h3>
+                        <h3 class="{{ $stepTitle }}">Langkah 4 dari 4: Alamat &amp; Kontak Orang Tua</h3>
 
                         <div>
                             <label for="no_kk" class="{{ $labelCls }}">No. KK (Kartu Keluarga) <span class="text-status-error" aria-hidden="true">*</span></label>

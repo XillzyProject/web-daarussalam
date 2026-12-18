@@ -9,18 +9,18 @@
             font-size: 9px;
             line-height: 1.25;
             margin: 10px;
-            color: #333;
+            color: #202A35;
         }
         .header {
             text-align: center;
             margin-bottom: 8px;
-            border-bottom: 2px solid #2563EB;
+            border-bottom: 2px solid #593B59;
             padding-bottom: 4px;
         }
         .header h1 {
             margin: 0;
             font-size: 15px;
-            color: #1E40AF;
+            color: #4A2F4A;
         }
         .header p {
             margin: 2px 0;
@@ -30,15 +30,15 @@
             margin-bottom: 6px;
         }
         .section-title {
-            background-color: #DBEAFE;
-            color: #1E40AF;
+            background-color: #F3EAF0;
+            color: #4A2F4A;
             padding: 2px 8px;
             font-weight: bold;
             font-size: 9px;
             border-radius: 3px 3px 0 0;
         }
         .section-content {
-            border: 1px solid #BFDBFE;
+            border: 1px solid #E8DDE2;
             border-top: none;
             padding: 5px 8px;
             border-radius: 0 0 3px 3px;
@@ -50,11 +50,11 @@
         .label {
             width: 200px;
             font-weight: bold;
-            color: #374151;
+            color: #202A35;
         }
         .value {
             flex: 1;
-            color: #1F2937;
+            color: #202A35;
         }
         .grid-2 {
             display: grid;
@@ -72,18 +72,18 @@
         }
         .field label {
             font-size: 8px;
-            color: #6B7280;
+            color: #556270;
             margin-bottom: 0;
         }
         .field span {
             font-size: 9px;
-            color: #1F2937;
+            color: #202A35;
         }
         .footer {
             margin-top: 8px;
             text-align: center;
             font-size: 8px;
-            color: #9CA3AF;
+            color: #556270;
         }
         .signature-row {
             display: grid;
@@ -95,7 +95,7 @@
             text-align: center;
         }
         .signature-line {
-            border-top: 1px solid #374151;
+            border-top: 1px solid #202A35;
             margin-top: 22px;
             padding-top: 3px;
             font-size: 9px;
@@ -237,7 +237,7 @@
                     </div>
                 </div>
             @else
-                <p style="color: #9CA3AF; font-style: italic;">Data orang tua belum diisi</p>
+                <p style="color: #556270; font-style: italic;">Data orang tua belum diisi</p>
             @endif
         </div>
     </div>

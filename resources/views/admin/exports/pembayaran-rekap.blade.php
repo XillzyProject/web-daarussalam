@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <title>Rekap Pembayaran PPDB</title>
     <style>
-        body { font-family: 'DejaVu Sans', sans-serif; font-size: 9px; margin: 15px; color: #333; }
-        .header { text-align: center; margin-bottom: 12px; border-bottom: 2px solid #2563EB; padding-bottom: 6px; }
-        .header h1 { margin: 0; font-size: 15px; color: #1E40AF; }
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 9px; margin: 15px; color: #202A35; }
+        .header { text-align: center; margin-bottom: 12px; border-bottom: 2px solid #593B59; padding-bottom: 6px; }
+        .header h1 { margin: 0; font-size: 15px; color: #4A2F4A; }
         .header p { margin: 3px 0; font-size: 9px; }
         table { width: 100%; border-collapse: collapse; font-size: 8px; }
-        th, td { border: 1px solid #BFDBFE; padding: 3px 4px; text-align: left; }
-        th { background-color: #DBEAFE; color: #1E40AF; text-align: center; }
+        th, td { border: 1px solid #E8DDE2; padding: 3px 4px; text-align: left; }
+        th { background-color: #F3EAF0; color: #4A2F4A; text-align: center; }
         .right { text-align: right; }
         .center { text-align: center; }
-        .footer { margin-top: 12px; text-align: right; font-size: 8px; color: #6B7280; }
+        .footer { margin-top: 12px; text-align: right; font-size: 8px; color: #556270; }
         @page { margin: 10mm; }
     </style>
 </head>

@@ -23,7 +23,7 @@
                     autocomplete="email"
                     required
                     value="{{ old('email') }}"
-                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary"
                     placeholder="nama@ra-daarussalam.sch.id">
                 @error('email')
                     <p class="mt-1 text-xs text-[#B42318]">{{ $message }}</p>
@@ -38,7 +38,7 @@
                     type="password"
                     autocomplete="current-password"
                     required
-                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary"
                     placeholder="Kata Sandi">
                 @error('password')
                     <p class="mt-1 text-xs text-[#B42318]">{{ $message }}</p>
@@ -58,7 +58,7 @@
 
             <button
                 type="submit"
-                class="w-full min-h-[44px] px-6 py-2 rounded-md text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:ring-offset-2">
+                class="w-full min-h-[44px] px-6 py-2 rounded-md text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2">
                 Masuk
             </button>
         </form>
