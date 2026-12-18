@@ -1,0 +1,46 @@
+# HANDOFF.md — Status Terkini & Langkah Berikutnya
+
+> **Terakhir diperbarui:** 18 Desember 2026  
+> **Cabang Git Aktif:** `ui-polish` (berbasis `persiapan-spek` yang sudah *Converged*)  
+> **Status Pengujian Terakhir:** **197 passed (1.055 assertions)** di MySQL 8.0.46 (*strict mode*)
+
+---
+
+## 1. Ringkasan Kondisi Saat Ini
+
+### Selesai & Terverifikasi
+- **Audit Konflik Dokumen vs Kode (A1–A5, B1–B3, D1–D3) — dieksekusi 18 Des 2026:**
+  - Token diseragamkan ke format kode `PPDB-YYYY-XXXXX` (5 digit, tanpa `RA`) di `PRD.md`, `DESIGN.md`, `PROJECT.md`, `DECISIONS.md`, `.impeccable/design.json`.
+  - `PRD.md`: `/cek-status` ditetapkan `POST`-only dengan formulir `#cek-status` di beranda; catatan zona waktu (`config/app.php` tetap `UTC`, pemanggil wajib `now('Asia/Jakarta')`) ditambahkan; lebar kontainer diselaraskan.
+  - `PublicHomeController:31` & `PublicRegistrationController:143` → `now('Asia/Jakarta')`.
+  - `.env.example` → `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`; `README.md` → Node ≥20.19 (Vite 7), `npm run build` wajib, 13 berkas migrasi, pohon tes aktual; `DESIGN.md` → `#D5C8CE` dihapus, token `--color-accent-rose-soft: #F4E3E7` ditambahkan; `AGENTS.md` §4 → 4 cakupan statistik.
+- **Fitur 5 — UI Polish Gelombang 1 (Portal Publik) — selesai, menunggu commit:**
+  - `resources/css/app.css`: `@theme` Deep Purple (`#593B59`, `#4A2F4A`, `#765575`, `#F3EAF0`, `#C98F9B`, `#F4E3E7`, `#FBF5F0`, kanvas/kartu, teks, border, 4 warna status) + `@font-face` Plus Jakarta Sans + base body.
+  - 9 aset v1 disalin ke `public/assets/{fonts,images,images/illustrations}` & `public/uploads/illustrations/`.
+  - 4 view publik (`home`, `daftar`, `cek-status`, `token`) ditulis ulang dengan utility Tailwind + `@vite`; inline CSS hijau & CDN dihapus. Beranda kini punya section `#cek-status` (form `POST /cek-status`, error validasi `back()` + `@error`, tautan nav `#cek-status`), kontainer token `max-w-3xl`. Nama `route()`, atribut `name`, action form, teks validasi tidak diubah.
+  - `tests/TestCase.php`: `$this->withoutVite()` agar tes tidak bergantung manifest build.
+  - Terverifikasi di peramban (`php artisan serve` port 8123): beranda, anchor `#cek-status`, submit tidak valid → redirect `/` dengan daftar error, `/daftar` 4 tahap + validasi klien.
+- **Backend Fitur 1–4 (Converged):** Seluruh 12 tabel 3NF, 6 modul CMS, pendaftaran daring 4 tahap, cek status UU PDP (NIK + 4 digit akhir HP), operasional Admin TU (input luring, berkas susulan, pembayaran 3 tahap dengan alur 2 langkah `pembayaran_1`, tolak dengan `alasan_penolakan`, *soft delete* kuota), pengesahan Kepala Sekolah, statistik (`per_status_berkas`, *Total Diterima* vs *Total Terverifikasi*), cetak Formulir PDF 1 halaman A4, serta ekspor PDF/Excel telah tuntas (`T048`, `T049`, `T050` selesai; 0 *gap findings*).
+- **Perbaikan Lingkungan Lokal:** `.env` diarahkan ke `CACHE_STORE=file` dan `QUEUE_CONNECTION=sync` agar `/login` tidak mencari tabel `cache`. Akun uji lokal (`admin@daarussalam.test` & `kepsek@daarussalam.test`, sandi `password123`) dibuat langsung via Tinker tanpa menyentuh `UserSeeder.php`.
+- **Sinkronisasi Dokumen Acuan (Tema Deep Purple):** `PRD.md`, `PROJECT.md`, `DESIGN.md`, dan `.impeccable/design.json` telah diperbarui menggunakan warna primer **Deep Purple (`#593B59`)** sesuai permintaan klien dan diselaraskan 100% dengan backend Fitur 1–4.
+- **Proposal Skripsi:** Versi `v15` selesai (tabel hitam-putih + header abu-abu muda, RAB Rp150.000 tanpa konsumsi, Bab III & Lampiran III sinkron Fitur 1–4).
+- **Hermes & Remote Telegram:** Terhubung ke `agentrouter.org` (`custom:AgentRouter_openai`, model `deepseek-v4.1-flash`) dan `Hermes_Gateway` aktif sebagai Windows Scheduled Task.
+
+### Belum Dikerjakan
+- **Fitur 5 — UI Polish Gelombang 2:** Penyatuan tampilan `resources/views/admin/` (Dashboard Admin TU & Kepala Sekolah).
+- **Publikasi & Evaluasi Akhir:** *Smoke test* menyeluruh di peramban, *deployment* ke *shared hosting* + SSL, eksekusi 16 skenario Black Box (`BB-01` s.d. `BB-16`), dan UAT Google Form (2 internal + 10 orang tua).
+
+---
+
+## 2. Langkah Berikutnya (Prioritas Eksekusi Sekarang)
+
+1. **Commit Gelombang 1 (menunggu persetujuan user):** `npm run build` sudah sukses dan `php artisan test` tetap **197 passed (1.055 assertions)**; sisa cek tampilan mobile fisik lalu `git commit` di cabang `ui-polish` (berkas dokumen acuan masih *untracked*).
+2. **Lanjut ke Fitur 5 Gelombang 2 (`resources/views/admin/`):**
+   - Terapkan tema Deep Purple yang sama pada layout admin, dasbor statistik (`per_status_berkas`, *Total Diterima*, *Total Terverifikasi*), tabel pendaftar, dan rincian pendaftar dengan tetap menjaga kolom **Aksi → Lihat Detail** bagi Kepala Sekolah.
+
+---
+
+## 3. Catatan Penting untuk Sesi Telegram / Sesi Baru
+
+- Jika mengakses dari Telegram dan tidak bisa `/resume` sesi VS Code karena pembatasan lintas platform, gunakan tool `session_search` untuk menarik konteks sesi **`Fitur 5 - UI Polish`**, lalu jadikan `HANDOFF.md` dan `ROADMAP.md` sebagai acuan utama.
+- Jika `terminal.cwd` di `config.yaml` Hermes belum mengarah ke `C:/Users/User/OneDrive/Documents/web-daarussalam`, pastikan selalu `cd` ke folder proyek sebelum menjalankan perintah Artisan/Git.

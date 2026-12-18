@@ -4,152 +4,144 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cek Status Pendaftaran - RA Daarussalam</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        header { background: #2c5f2d; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-        .card { background: white; border-radius: 0 0 8px 8px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 6px; font-weight: 500; }
-        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
-        input:focus { outline: none; border-color: #2c5f2d; box-shadow: 0 0 0 3px rgba(44,95,45,0.1); }
-        .btn { width: 100%; padding: 14px; background: #2c5f2d; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
-        .btn:hover { background: #1e4a1f; }
-        .alert { padding: 15px; border-radius: 6px; margin-bottom: 20px; }
-        .alert-error { background: #fee; color: #c00; border: 1px solid #fcc; }
-        .alert-success { background: #efe; color: #080; border: 1px solid #cfc; }
-        .result { margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px; }
-        .result h3 { color: #2c5f2d; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #2c5f2d; }
-        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
-        .info-row:last-child { border-bottom: none; }
-        .info-label { color: #666; font-weight: 500; }
-        .info-value { text-align: right; font-weight: 600; }
-        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
-        .status-menunggu { background: #fff3cd; color: #856404; }
-        .status-terverifikasi { background: #d4edda; color: #155724; }
-        .status-diterima { background: #cce5ff; color: #004085; }
-        .status-ditolak { background: #f8d7da; color: #721c24; }
-        .masked { font-family: monospace; }
-        .back-link { text-align: center; margin-top: 20px; }
-        .back-link a { color: #2c5f2d; text-decoration: none; }
-        .back-link a:hover { text-decoration: underline; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Cek Status Pendaftaran</h1>
-            <p>RA Daarussalam</p>
-        </header>
+    <div class="mx-auto max-w-3xl px-4 py-8">
+        <div class="overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-md">
+            <header class="bg-brand-primary px-6 py-5 text-white">
+                <h1 class="text-2xl font-semibold">Cek Status Pendaftaran</h1>
+                <p class="mt-1 text-sm text-white/80">RA Daarussalam</p>
+            </header>
 
-        <div class="card">
-            @if (session('error'))
-                <div class="alert alert-error">{{ session('error') }}</div>
-            @endif
+            <div class="p-6 sm:p-8">
+                @if (session('error'))
+                    <div class="mb-5 rounded-lg border border-[#F5C2C0] bg-[#FEECEB] p-4 text-sm text-status-error">{{ session('error') }}</div>
+                @endif
 
-            <form method="POST" action="{{ route('public.cek-status.store') }}" id="statusForm">
-                @csrf
+                <form method="POST" action="{{ route('public.cek-status.store') }}" id="statusForm" class="grid gap-5">
+                    @csrf
 
-                <div class="form-group">
-                    <label class="required">NIK Anak</label>
-                    <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" placeholder="16 digit angka" autocomplete="off">
-                    <div class="help-text">Nomor Induk Kependudukan 16 digit</div>
-                </div>
-
-                <div class="form-group">
-                    <label class="required">4 Digit Terakhir No. HP</label>
-                    <input type="text" name="no_hp_wa_last4" id="no_hp_wa_last4" required maxlength="4" minlength="4" placeholder="Contoh: 7890" autocomplete="off">
-                    <div class="help-text">4 digit terakhir nomor HP/WA yang terdaftar</div>
-                </div>
-
-                <button type="submit" class="btn">Cek Status</button>
-            </form>
-
-            @if (isset($data) && $data['success'])
-                <div class="result">
-                    <h3>Hasil Pencarian</h3>
-                    <div class="info-row">
-                        <span class="info-label">No. Pendaftaran</span>
-                        <span class="info-value masked">{{ $data['data']['no_pendaftaran'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Nama Lengkap</span>
-                        <span class="info-value">{{ $data['data']['nama_lengkap'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">NIK Anak</span>
-                        <span class="info-value masked">{{ $data['data']['nik_anak'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Kelas</span>
-                        <span class="info-value">{{ $data['data']['kelompok_belajar'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Tahun Ajaran</span>
-                        <span class="info-value">{{ $data['data']['tahun_ajaran'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Gelombang</span>
-                        <span class="info-value">{{ $data['data']['gelombang'] }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Status Pendaftaran</span>
-                        <span class="info-value">
-                            <span class="status-badge status-{{ strtolower(str_replace('_', '-', $data['data']['status_pendaftaran'])) }}">
-                                {{ ucfirst(str_replace('_', ' ', $data['data']['status_pendaftaran'])) }}
-                            </span>
-                        </span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Status Berkas</span>
-                        <span class="info-value">{{ ucfirst(str_replace('_', ' ', $data['data']['status_berkas'])) }}</span>
+                    <div>
+                        <label for="nik_anak" class="block text-sm font-medium">NIK Anak <span class="text-status-error" aria-hidden="true">*</span></label>
+                        <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" autocomplete="off" value="{{ old('nik_anak') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25">
+                        <p class="mt-1 text-xs text-text-muted">Nomor Induk Kependudukan 16 digit</p>
                     </div>
 
-                    @if (isset($data['data']['orang_tua']))
-                        <h4 style="margin: 20px 0 10px; color: #2c5f2d;">Informasi Orang Tua</h4>
-                        <div class="info-row">
-                            <span class="info-label">Nama Ayah</span>
-                            <span class="info-value">{{ $data['data']['orang_tua']['nama_ayah'] }}</span>
+                    <div>
+                        <label for="no_hp_wa_last4" class="block text-sm font-medium">4 Digit Terakhir No. HP <span class="text-status-error" aria-hidden="true">*</span></label>
+                        <input type="text" name="no_hp_wa_last4" id="no_hp_wa_last4" required maxlength="4" minlength="4" inputmode="numeric" placeholder="Contoh: 7890" autocomplete="off" value="{{ old('no_hp_wa_last4') }}" class="mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 font-mono text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25">
+                        <p class="mt-1 text-xs text-text-muted">4 digit terakhir nomor HP/WA yang terdaftar</p>
+                    </div>
+
+                    <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-brand-primary px-6 py-2 font-semibold text-white hover:bg-brand-hover">Cek Status</button>
+                </form>
+
+                @if (isset($data) && $data['success'])
+                    @php
+                        $statusKey = $data['data']['status_pendaftaran'];
+                        $statusBadge = [
+                            'menunggu_verifikasi' => 'bg-[#FDF4E3] text-[#7D5000]',
+                            'terverifikasi' => 'bg-[#EAF2FA] text-[#1E4B7A]',
+                            'diterima' => 'bg-[#EAF6EE] text-[#1F6A3F]',
+                            'ditolak' => 'bg-[#FEECEB] text-[#B42318]',
+                        ][$statusKey] ?? 'bg-brand-tint text-brand-primary';
+                    @endphp
+
+                    <div class="mt-8 rounded-lg border border-border-default bg-surface-canvas p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-4">
+                            <h3 class="text-lg font-semibold text-brand-primary">Hasil Pencarian</h3>
+                            <span class="rounded-md border border-accent-rose bg-brand-tint px-3 py-1.5 font-mono text-sm font-semibold text-brand-primary">{{ $data['data']['no_pendaftaran'] }}</span>
                         </div>
-                        <div class="info-row">
-                            <span class="info-label">Nama Ibu</span>
-                            <span class="info-value">{{ $data['data']['orang_tua']['nama_ibu'] }}</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">No. HP/WA</span>
-                            <span class="info-value masked">{{ $data['data']['orang_tua']['no_hp_wa'] }}</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Alamat</span>
-                            <span class="info-value">{{ $data['data']['orang_tua']['alamat'] }}</span>
-                        </div>
-                    @endif
 
-                    @if (isset($data['data']['pembayaran']))
-                        <h4 style="margin: 20px 0 10px; color: #2c5f2d;">Informasi Pembayaran</h4>
-                        <div class="info-row">
-                            <span class="info-label">Status</span>
-                            <span class="info-value">{{ ucfirst($data['data']['pembayaran']['status']) }}</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Nominal</span>
-                            <span class="info-value">Rp {{ number_format($data['data']['pembayaran']['nominal'], 0, ',', '.') }}</span>
-                        </div>
-                    @endif
+                        <dl class="mt-2 divide-y divide-border-default text-sm">
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">No. Pendaftaran</dt>
+                                <dd class="text-right font-semibold"><span class="font-mono">{{ $data['data']['no_pendaftaran'] }}</span></dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Nama Lengkap</dt>
+                                <dd class="text-right font-semibold">{{ $data['data']['nama_lengkap'] }}</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">NIK Anak</dt>
+                                <dd class="text-right font-semibold"><span class="font-mono">{{ $data['data']['nik_anak'] }}</span></dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Kelas</dt>
+                                <dd class="text-right font-semibold">{{ $data['data']['kelompok_belajar'] }}</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Tahun Ajaran</dt>
+                                <dd class="text-right font-semibold">{{ $data['data']['tahun_ajaran'] }}</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Gelombang</dt>
+                                <dd class="text-right font-semibold">{{ $data['data']['gelombang'] }}</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Status Pendaftaran</dt>
+                                <dd class="text-right">
+                                    <span class="inline-block rounded-full px-3 py-1 text-xs font-semibold {{ $statusBadge }}">
+                                        {{ ucfirst(str_replace('_', ' ', $data['data']['status_pendaftaran'])) }}
+                                    </span>
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 py-3">
+                                <dt class="text-text-muted">Status Berkas</dt>
+                                <dd class="text-right font-semibold">{{ ucfirst(str_replace('_', ' ', $data['data']['status_berkas'])) }}</dd>
+                            </div>
 
-                    <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">
-                        <a href="{{ route('public.cek-status.token', ['no' => $data['data']['no_pendaftaran']]) }}" style="color: #2c5f2d;">
-                            Lihat detail lengkap →
-                        </a>
-                    </p>
-                </div>
-            @endif
+                            @if (isset($data['data']['orang_tua']))
+                                <div class="pt-4">
+                                    <h4 class="text-base font-semibold text-brand-primary">Informasi Orang Tua</h4>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">Nama Ayah</dt>
+                                    <dd class="text-right font-semibold">{{ $data['data']['orang_tua']['nama_ayah'] }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">Nama Ibu</dt>
+                                    <dd class="text-right font-semibold">{{ $data['data']['orang_tua']['nama_ibu'] }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">No. HP/WA</dt>
+                                    <dd class="text-right font-semibold"><span class="font-mono">{{ $data['data']['orang_tua']['no_hp_wa'] }}</span></dd>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">Alamat</dt>
+                                    <dd class="text-right font-semibold">{{ $data['data']['orang_tua']['alamat'] }}</dd>
+                                </div>
+                            @endif
+
+                            @if (isset($data['data']['pembayaran']))
+                                <div class="pt-4">
+                                    <h4 class="text-base font-semibold text-brand-primary">Informasi Pembayaran</h4>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">Status</dt>
+                                    <dd class="text-right font-semibold">{{ ucfirst($data['data']['pembayaran']['status']) }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-4 py-3">
+                                    <dt class="text-text-muted">Nominal</dt>
+                                    <dd class="text-right font-semibold">Rp {{ number_format($data['data']['pembayaran']['nominal'], 0, ',', '.') }}</dd>
+                                </div>
+                            @endif
+                        </dl>
+
+                        <p class="mt-5 text-sm">
+                            <a href="{{ route('public.cek-status.token', ['no' => $data['data']['no_pendaftaran']]) }}" class="inline-flex min-h-[44px] items-center font-semibold text-brand-primary underline-offset-4 hover:underline">
+                                Lihat detail lengkap →
+                            </a>
+                        </p>
+                    </div>
+                @endif
+            </div>
         </div>
 
-        <div class="back-link">
-            <a href="/">← Kembali ke Beranda</a>
-        </div>
+        <p class="mt-5 text-center text-sm">
+            <a href="/" class="inline-flex min-h-[44px] items-center text-brand-primary underline-offset-4 hover:underline">← Kembali ke Beranda</a>
+        </p>
     </div>
 </body>
 </html>

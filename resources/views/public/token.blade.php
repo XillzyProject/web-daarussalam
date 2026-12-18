@@ -4,78 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Pendaftaran {{ $no_pendaftaran }} - RA Daarussalam</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
-        .container { max-width: 700px; margin: 0 auto; padding: 20px; }
-        header { background: #2c5f2d; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-        .card { background: white; border-radius: 0 0 8px 8px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        h3 { color: #2c5f2d; margin: 25px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #2c5f2d; }
-        h3:first-child { margin-top: 0; }
-        .info-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .info-row:last-child { border-bottom: none; }
-        .info-label { color: #666; font-weight: 500; }
-        .info-value { text-align: right; font-weight: 600; }
-        .masked { font-family: monospace; }
-        .alert { padding: 15px; border-radius: 6px; margin-bottom: 20px; background: #fee; color: #c00; border: 1px solid #fcc; }
-        .back-link { text-align: center; margin-top: 20px; }
-        .back-link a { color: #2c5f2d; text-decoration: none; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Detail Pendaftaran</h1>
-            <p>RA Daarussalam</p>
-        </header>
+    <div class="mx-auto max-w-3xl px-4 py-8">
+        <div class="overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-md">
+            <header class="bg-brand-primary px-6 py-5 text-white">
+                <h1 class="text-2xl font-semibold">Detail Pendaftaran</h1>
+                <p class="mt-1 text-sm text-white/80">RA Daarussalam</p>
+            </header>
 
-        <div class="card">
-            @if (session('error'))
-                <div class="alert">{{ session('error') }}</div>
-            @endif
+            <div class="p-6 sm:p-8">
+                @if (session('error'))
+                    <div class="mb-5 rounded-lg border border-[#F5C2C0] bg-[#FEECEB] p-4 text-sm text-status-error">{{ session('error') }}</div>
+                @endif
 
-            <h3>Data Pendaftaran</h3>
-            <div class="info-row"><span class="info-label">No. Pendaftaran</span><span class="info-value masked">{{ $no_pendaftaran }}</span></div>
-            <div class="info-row"><span class="info-label">Nama Lengkap</span><span class="info-value">{{ $nama_lengkap }}</span></div>
-            <div class="info-row"><span class="info-label">Nama Panggilan</span><span class="info-value">{{ $nama_panggilan }}</span></div>
-            <div class="info-row"><span class="info-label">NIK Anak</span><span class="info-value masked">{{ $nik_anak }}</span></div>
-            <div class="info-row"><span class="info-label">No. Akta Lahir</span><span class="info-value">{{ $no_akta_lahir }}</span></div>
-            <div class="info-row"><span class="info-label">Tempat Lahir</span><span class="info-value">{{ $tempat_lahir }}</span></div>
-            <div class="info-row"><span class="info-label">Tanggal Lahir</span><span class="info-value">{{ $tanggal_lahir }}</span></div>
-            <div class="info-row"><span class="info-label">Jenis Kelamin</span><span class="info-value">{{ $jenis_kelamin }}</span></div>
-            <div class="info-row"><span class="info-label">Anak Ke</span><span class="info-value">{{ $anak_ke }}</span></div>
-            <div class="info-row"><span class="info-label">Jumlah Saudara</span><span class="info-value">{{ $jumlah_saudara }}</span></div>
-            <div class="info-row"><span class="info-label">Alamat</span><span class="info-value">{{ $alamat_lengkap }}</span></div>
-            <div class="info-row"><span class="info-label">Ukuran Seragam</span><span class="info-value">{{ $ukuran_seragam }}</span></div>
-            <div class="info-row"><span class="info-label">Kelas</span><span class="info-value">{{ $kelompok_belajar }}</span></div>
-            <div class="info-row"><span class="info-label">Tahun Ajaran</span><span class="info-value">{{ $tahun_ajaran }}</span></div>
-            <div class="info-row"><span class="info-label">Gelombang</span><span class="info-value">{{ $gelombang }}</span></div>
-            <div class="info-row"><span class="info-label">Status Pendaftaran</span><span class="info-value">{{ ucfirst(str_replace('_', ' ', $status_pendaftaran)) }}</span></div>
-            <div class="info-row"><span class="info-label">Status Berkas</span><span class="info-value">{{ ucfirst(str_replace('_', ' ', $status_berkas)) }}</span></div>
-            <div class="info-row"><span class="info-label">Jalur Daftar</span><span class="info-value">{{ ucfirst($jalur_daftar) }}</span></div>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-4">
+                    <h3 class="text-lg font-semibold text-brand-primary">Data Pendaftaran</h3>
+                    <span class="rounded-md border border-accent-rose bg-brand-tint px-3 py-1.5 font-mono text-sm font-semibold text-brand-primary">{{ $no_pendaftaran }}</span>
+                </div>
 
-            <h3>Data Orang Tua</h3>
-            <div class="info-row"><span class="info-label">No. KK</span><span class="info-value masked">{{ $orang_tua['no_kk'] }}</span></div>
-            <div class="info-row"><span class="info-label">Nama Ayah</span><span class="info-value">{{ $orang_tua['nama_ayah'] }}</span></div>
-            <div class="info-row"><span class="info-label">NIK Ayah</span><span class="info-value masked">{{ $orang_tua['nik_ayah'] }}</span></div>
-            <div class="info-row"><span class="info-label">Pekerjaan Ayah</span><span class="info-value">{{ $orang_tua['pekerjaan_ayah'] }}</span></div>
-            <div class="info-row"><span class="info-label">Penghasilan Ayah</span><span class="info-value">{{ $orang_tua['penghasilan_ayah'] }}</span></div>
-            <div class="info-row"><span class="info-label">Nama Ibu</span><span class="info-value">{{ $orang_tua['nama_ibu'] }}</span></div>
-            <div class="info-row"><span class="info-label">NIK Ibu</span><span class="info-value masked">{{ $orang_tua['nik_ibu'] }}</span></div>
-            <div class="info-row"><span class="info-label">Pekerjaan Ibu</span><span class="info-value">{{ $orang_tua['pekerjaan_ibu'] }}</span></div>
-            <div class="info-row"><span class="info-label">Penghasilan Ibu</span><span class="info-value">{{ $orang_tua['penghasilan_ibu'] }}</span></div>
-            <div class="info-row"><span class="info-label">No. HP/WA</span><span class="info-value masked">{{ $orang_tua['no_hp_wa'] }}</span></div>
-            <div class="info-row"><span class="info-label">Alamat Orang Tua</span><span class="info-value">{{ $orang_tua['alamat_ortu'] }}</span></div>
+                <dl class="mt-1 divide-y divide-border-default text-sm">
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">No. Pendaftaran</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $no_pendaftaran }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Nama Lengkap</dt><dd class="text-right font-semibold">{{ $nama_lengkap }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Nama Panggilan</dt><dd class="text-right font-semibold">{{ $nama_panggilan }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">NIK Anak</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $nik_anak }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">No. Akta Lahir</dt><dd class="text-right font-semibold">{{ $no_akta_lahir }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Tempat Lahir</dt><dd class="text-right font-semibold">{{ $tempat_lahir }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Tanggal Lahir</dt><dd class="text-right font-semibold">{{ $tanggal_lahir }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Jenis Kelamin</dt><dd class="text-right font-semibold">{{ $jenis_kelamin }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Anak Ke</dt><dd class="text-right font-semibold">{{ $anak_ke }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Jumlah Saudara</dt><dd class="text-right font-semibold">{{ $jumlah_saudara }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Alamat</dt><dd class="text-right font-semibold">{{ $alamat_lengkap }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Ukuran Seragam</dt><dd class="text-right font-semibold">{{ $ukuran_seragam }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Kelas</dt><dd class="text-right font-semibold">{{ $kelompok_belajar }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Tahun Ajaran</dt><dd class="text-right font-semibold">{{ $tahun_ajaran }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Gelombang</dt><dd class="text-right font-semibold">{{ $gelombang }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Status Pendaftaran</dt><dd class="text-right font-semibold">{{ ucfirst(str_replace('_', ' ', $status_pendaftaran)) }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Status Berkas</dt><dd class="text-right font-semibold">{{ ucfirst(str_replace('_', ' ', $status_berkas)) }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Jalur Daftar</dt><dd class="text-right font-semibold">{{ ucfirst($jalur_daftar) }}</dd></div>
+                </dl>
 
-            <h3>Pembayaran</h3>
-            <div class="info-row"><span class="info-label">Status</span><span class="info-value">{{ ucfirst($pembayaran['status']) }}</span></div>
-            <div class="info-row"><span class="info-label">Nominal</span><span class="info-value">Rp {{ number_format($pembayaran['nominal'], 0, ',', '.') }}</span></div>
-            <div class="info-row"><span class="info-label">Tanggal Bayar</span><span class="info-value">{{ $pembayaran['tanggal_bayar'] ?? '-' }}</span></div>
+                <h3 class="mt-6 border-b border-border-default pb-2 text-lg font-semibold text-brand-primary">Data Orang Tua</h3>
+                <dl class="divide-y divide-border-default text-sm">
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">No. KK</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $orang_tua['no_kk'] }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Nama Ayah</dt><dd class="text-right font-semibold">{{ $orang_tua['nama_ayah'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">NIK Ayah</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $orang_tua['nik_ayah'] }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Pekerjaan Ayah</dt><dd class="text-right font-semibold">{{ $orang_tua['pekerjaan_ayah'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Penghasilan Ayah</dt><dd class="text-right font-semibold">{{ $orang_tua['penghasilan_ayah'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Nama Ibu</dt><dd class="text-right font-semibold">{{ $orang_tua['nama_ibu'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">NIK Ibu</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $orang_tua['nik_ibu'] }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Pekerjaan Ibu</dt><dd class="text-right font-semibold">{{ $orang_tua['pekerjaan_ibu'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Penghasilan Ibu</dt><dd class="text-right font-semibold">{{ $orang_tua['penghasilan_ibu'] }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">No. HP/WA</dt><dd class="text-right font-semibold"><span class="font-mono">{{ $orang_tua['no_hp_wa'] }}</span></dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Alamat Orang Tua</dt><dd class="text-right font-semibold">{{ $orang_tua['alamat_ortu'] }}</dd></div>
+                </dl>
+
+                <h3 class="mt-6 border-b border-border-default pb-2 text-lg font-semibold text-brand-primary">Pembayaran</h3>
+                <dl class="divide-y divide-border-default text-sm">
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Status</dt><dd class="text-right font-semibold">{{ ucfirst($pembayaran['status']) }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Nominal</dt><dd class="text-right font-semibold">Rp {{ number_format($pembayaran['nominal'], 0, ',', '.') }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2.5"><dt class="text-text-muted">Tanggal Bayar</dt><dd class="text-right font-semibold">{{ $pembayaran['tanggal_bayar'] ?? '-' }}</dd></div>
+                </dl>
+            </div>
         </div>
 
-        <div class="back-link">
-            <a href="/">← Kembali ke Beranda</a>
-        </div>
+        <p class="mt-5 text-center text-sm">
+            <a href="/" class="inline-flex min-h-[44px] items-center text-brand-primary underline-offset-4 hover:underline">← Kembali ke Beranda</a>
+        </p>
     </div>
 </body>
 </html>

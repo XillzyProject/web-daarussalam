@@ -4,291 +4,279 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulir Pendaftaran - {{ $tahun_ajaran->nama_tahun ?? 'RA Daarussalam' }}</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
-        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-        header { background: #2c5f2d; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-        .card { background: white; border-radius: 0 0 8px 8px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .step { display: none; }
-        .step.active { display: block; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .step-indicator { display: flex; justify-content: center; margin-bottom: 30px; gap: 10px; }
-        .step-dot { width: 40px; height: 40px; border-radius: 50%; background: #ddd; color: #999; display: flex; align-items: center; justify-content: center; font-weight: bold; position: relative; }
-        .step-dot.active { background: #2c5f2d; color: white; }
-        .step-dot.completed { background: #28a745; color: white; }
-        .step-dot::after { content: attr(data-label); position: absolute; top: 50px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.7rem; color: #666; font-weight: normal; }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 6px; font-weight: 500; }
-        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; transition: border-color 0.2s; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: #2c5f2d; box-shadow: 0 0 0 3px rgba(44,95,45,0.1); }
-        input.error, select.error, textarea.error { border-color: #dc3545; }
-        .error-message { color: #dc3545; font-size: 0.85rem; margin-top: 4px; display: none; }
-        .error-message.visible { display: block; }
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
-        .btn { padding: 12px 24px; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-        .btn-primary { background: #2c5f2d; color: white; }
-        .btn-primary:hover { background: #1e4a1f; }
-        .btn-secondary { background: #6c757d; color: white; }
-        .btn-secondary:hover { background: #5a6268; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-group { display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px; }
-        .alert { padding: 15px; border-radius: 6px; margin-bottom: 20px; }
-        .alert-error { background: #fee; color: #c00; border: 1px solid #fcc; }
-        .section-title { font-size: 1.2rem; font-weight: 600; color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #2c5f2d; }
-        .help-text { font-size: 0.85rem; color: #666; margin-top: 4px; }
-        .required::after { content: " *"; color: #dc3545; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Formulir Pendaftaran Online</h1>
-            <p>{{ $tahun_ajaran->nama_tahun ?? 'RA Daarussalam' }} - {{ $gelombang->nama_gelombang ?? 'Gelombang PPDB' }}</p>
-        </header>
+    @php
+        $labelCls = 'block text-sm font-medium';
+        $inputCls = 'mt-1.5 block min-h-[44px] w-full rounded-md border border-border-control bg-white px-3 py-2 text-base focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/25 [&.error]:border-status-error';
+        $errCls = 'error-message mt-1 hidden text-xs text-status-error [&.visible]:block';
+        $btnPrimary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-brand-primary px-6 py-2 font-semibold text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60';
+        $btnSecondary = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-accent-rose bg-brand-tint px-4 py-2 font-semibold text-brand-primary hover:bg-[#E8DDE2]';
+        $stepTitle = 'border-b border-border-default pb-3 text-lg font-semibold text-brand-primary';
+    @endphp
 
-        <div class="card">
-            @if (session('error'))
-                <div class="alert alert-error">{{ session('error') }}</div>
-            @endif
+    <div class="mx-auto max-w-3xl px-4 py-8">
+        <div class="overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-lg">
+            <header class="bg-brand-primary px-6 py-5 text-white">
+                <h1 class="text-2xl font-semibold">Formulir Pendaftaran Online</h1>
+                <p class="mt-1 text-sm text-white/80">{{ $tahun_ajaran->nama_tahun ?? 'RA Daarussalam' }} - {{ $gelombang->nama_gelombang ?? 'Gelombang PPDB' }}</p>
+            </header>
 
-            @if ($errors->any())
-                <div class="alert alert-error">
-                    <ul style="margin-left: 20px;">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <div class="p-6 sm:p-8">
+                @if (session('error'))
+                    <div class="mb-5 rounded-lg border border-[#F5C2C0] bg-[#FEECEB] p-4 text-sm text-status-error">{{ session('error') }}</div>
+                @endif
 
-            <!-- Step Indicator -->
-            <div class="step-indicator">
-                <div class="step-dot active" data-step="1" data-label="Data Anak">1</div>
-                <div class="step-dot" data-step="2" data-label="Data Ayah">2</div>
-                <div class="step-dot" data-step="3" data-label="Data Ibu">3</div>
-                <div class="step-dot" data-step="4" data-label="Alamat & Berkas">4</div>
-            </div>
-
-            <form method="POST" action="{{ route('public.daftar.store') }}" id="registrationForm">
-                @csrf
-
-                <!-- Step 1: Data Anak -->
-                <div class="step active" data-step="1">
-                    <h3 class="section-title">Tahap 1: Data Calon Peserta Didik</h3>
-
-                    <div class="form-group">
-                        <label class="required">Kelas</label>
-                        <select name="kelompok_belajar" id="kelompok_belajar" required>
-                            <option value="">-- Pilih Kelas --</option>
-                            @foreach ($available_classes as $key => $label)
-                                <option value="{{ $key }}">{{ $label }}</option>
+                @if ($errors->any())
+                    <div role="alert" class="mb-5 rounded-lg border border-[#F5C2C0] bg-[#FEECEB] p-4 text-sm text-status-error">
+                        <ul class="list-disc space-y-1 pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
                             @endforeach
-                        </select>
-                        <div class="error-message" id="err_kelompok_belajar"></div>
+                        </ul>
                     </div>
+                @endif
 
-                    <div class="row">
-                        <div class="form-group">
-                            <label class="required">Nama Lengkap</label>
-                            <input type="text" name="nama_lengkap" id="nama_lengkap" required maxlength="255" value="{{ old('nama_lengkap') }}">
-                            <div class="error-message" id="err_nama_lengkap"></div>
-                        </div>
-                        <div class="form-group">
-                            <label class="required">Nama Panggilan</label>
-                            <input type="text" name="nama_panggilan" id="nama_panggilan" required maxlength="255" value="{{ old('nama_panggilan') }}">
-                            <div class="error-message" id="err_nama_panggilan"></div>
-                        </div>
+                <!-- Step Indicator -->
+                <div class="mb-8 flex justify-center gap-4 sm:gap-6">
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="1" data-label="Data Anak">1</div>
+                        <span class="text-xs text-text-muted">Data Anak</span>
                     </div>
-
-                    <div class="form-group">
-                        <label class="required">NIK Anak</label>
-                        <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" placeholder="16 digit angka" value="{{ old('nik_anak') }}">
-                        <div class="help-text">Nomor Induk Kependudukan 16 digit</div>
-                        <div class="error-message" id="err_nik_anak"></div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="2" data-label="Data Ayah">2</div>
+                        <span class="text-xs text-text-muted">Data Ayah</span>
                     </div>
-
-                    <div class="form-group">
-                        <label class="required">No. Akta Lahir</label>
-                        <input type="text" name="no_akta_lahir" id="no_akta_lahir" required maxlength="50" value="{{ old('no_akta_lahir') }}">
-                        <div class="error-message" id="err_no_akta_lahir"></div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="3" data-label="Data Ibu">3</div>
+                        <span class="text-xs text-text-muted">Data Ibu</span>
                     </div>
-
-                    <div class="row">
-                        <div class="form-group">
-                            <label class="required">Tempat Lahir</label>
-                            <input type="text" name="tempat_lahir" id="tempat_lahir" required maxlength="100" value="{{ old('tempat_lahir') }}">
-                            <div class="error-message" id="err_tempat_lahir"></div>
-                        </div>
-                        <div class="form-group">
-                            <label class="required">Tanggal Lahir</label>
-                            <input type="date" name="tanggal_lahir" id="tanggal_lahir" required value="{{ old('tanggal_lahir') }}">
-                            <div class="help-text">Minimal usia 4 tahun per 1 Juli {{ substr($tahun_ajaran->nama_tahun, 0, 4) }}</div>
-                            <div class="error-message" id="err_tanggal_lahir"></div>
-                        </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="4" data-label="Alamat &amp; Berkas">4</div>
+                        <span class="text-xs text-text-muted">Alamat &amp; Berkas</span>
                     </div>
+                </div>
 
-                    <div class="row">
-                        <div class="form-group">
-                            <label class="required">Jenis Kelamin</label>
-                            <select name="jenis_kelamin" id="jenis_kelamin" required>
-                                <option value="">-- Pilih --</option>
-                                <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                                <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
+                <form method="POST" action="{{ route('public.daftar.store') }}" id="registrationForm">
+                    @csrf
+
+                    <!-- Step 1: Data Anak -->
+                    <div class="step active space-y-5 [&.active]:block" data-step="1">
+                        <h3 class="{{ $stepTitle }}">Tahap 1: Data Calon Peserta Didik</h3>
+
+                        <div>
+                            <label for="kelompok_belajar" class="{{ $labelCls }}">Kelas <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <select name="kelompok_belajar" id="kelompok_belajar" required class="{{ $inputCls }}">
+                                <option value="">-- Pilih Kelas --</option>
+                                @foreach ($available_classes as $key => $label)
+                                    <option value="{{ $key }}">{{ $label }}</option>
+                                @endforeach
                             </select>
-                            <div class="error-message" id="err_jenis_kelamin"></div>
+                            <div class="{{ $errCls }}" id="err_kelompok_belajar"></div>
                         </div>
-                        <div class="form-group">
-                            <label class="required">Ukuran Seragam</label>
-                            <select name="ukuran_seragam" id="ukuran_seragam" required>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="nama_lengkap" class="{{ $labelCls }}">Nama Lengkap <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="text" name="nama_lengkap" id="nama_lengkap" required maxlength="255" value="{{ old('nama_lengkap') }}" class="{{ $inputCls }}">
+                                <div class="{{ $errCls }}" id="err_nama_lengkap"></div>
+                            </div>
+                            <div>
+                                <label for="nama_panggilan" class="{{ $labelCls }}">Nama Panggilan <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="text" name="nama_panggilan" id="nama_panggilan" required maxlength="255" value="{{ old('nama_panggilan') }}" class="{{ $inputCls }}">
+                                <div class="{{ $errCls }}" id="err_nama_panggilan"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="nik_anak" class="{{ $labelCls }}">NIK Anak <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="nik_anak" id="nik_anak" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" value="{{ old('nik_anak') }}" class="{{ $inputCls }} font-mono">
+                            <p class="mt-1 text-xs text-text-muted">Nomor Induk Kependudukan 16 digit</p>
+                            <div class="{{ $errCls }}" id="err_nik_anak"></div>
+                        </div>
+
+                        <div>
+                            <label for="no_akta_lahir" class="{{ $labelCls }}">No. Akta Lahir <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="no_akta_lahir" id="no_akta_lahir" required maxlength="50" value="{{ old('no_akta_lahir') }}" class="{{ $inputCls }}">
+                            <div class="{{ $errCls }}" id="err_no_akta_lahir"></div>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="tempat_lahir" class="{{ $labelCls }}">Tempat Lahir <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="text" name="tempat_lahir" id="tempat_lahir" required maxlength="100" value="{{ old('tempat_lahir') }}" class="{{ $inputCls }}">
+                                <div class="{{ $errCls }}" id="err_tempat_lahir"></div>
+                            </div>
+                            <div>
+                                <label for="tanggal_lahir" class="{{ $labelCls }}">Tanggal Lahir <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="date" name="tanggal_lahir" id="tanggal_lahir" required value="{{ old('tanggal_lahir') }}" class="{{ $inputCls }}">
+                                <p class="mt-1 text-xs text-text-muted">Minimal usia 4 tahun per 1 Juli {{ substr($tahun_ajaran->nama_tahun, 0, 4) }}</p>
+                                <div class="{{ $errCls }}" id="err_tanggal_lahir"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="jenis_kelamin" class="{{ $labelCls }}">Jenis Kelamin <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <select name="jenis_kelamin" id="jenis_kelamin" required class="{{ $inputCls }}">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                                    <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
+                                </select>
+                                <div class="{{ $errCls }}" id="err_jenis_kelamin"></div>
+                            </div>
+                            <div>
+                                <label for="ukuran_seragam" class="{{ $labelCls }}">Ukuran Seragam <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <select name="ukuran_seragam" id="ukuran_seragam" required class="{{ $inputCls }}">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="S" {{ old('ukuran_seragam') == 'S' ? 'selected' : '' }}>S</option>
+                                    <option value="M" {{ old('ukuran_seragam') == 'M' ? 'selected' : '' }}>M</option>
+                                    <option value="L" {{ old('ukuran_seragam') == 'L' ? 'selected' : '' }}>L</option>
+                                    <option value="XL" {{ old('ukuran_seragam') == 'XL' ? 'selected' : '' }}>XL</option>
+                                    <option value="XXL" {{ old('ukuran_seragam') == 'XXL' ? 'selected' : '' }}>XXL</option>
+                                </select>
+                                <div class="{{ $errCls }}" id="err_ukuran_seragam"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="anak_ke" class="{{ $labelCls }}">Anak Ke- <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="number" name="anak_ke" id="anak_ke" required min="1" value="{{ old('anak_ke') }}" class="{{ $inputCls }}">
+                                <div class="{{ $errCls }}" id="err_anak_ke"></div>
+                            </div>
+                            <div>
+                                <label for="jumlah_saudara" class="{{ $labelCls }}">Jumlah Saudara <span class="text-status-error" aria-hidden="true">*</span></label>
+                                <input type="number" name="jumlah_saudara" id="jumlah_saudara" required min="1" value="{{ old('jumlah_saudara') }}" class="{{ $inputCls }}">
+                                <div class="{{ $errCls }}" id="err_jumlah_saudara"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="alamat_lengkap" class="{{ $labelCls }}">Alamat Lengkap <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <textarea name="alamat_lengkap" id="alamat_lengkap" required rows="3" class="{{ $inputCls }}">{{ old('alamat_lengkap') }}</textarea>
+                            <div class="{{ $errCls }}" id="err_alamat_lengkap"></div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" class="{{ $btnPrimary }}" onclick="nextStep(1)">Lanjut <span class="arrow" aria-hidden="true">→</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Data Ayah -->
+                    <div class="step hidden space-y-5 [&.active]:block" data-step="2">
+                        <h3 class="{{ $stepTitle }}">Tahap 2: Data Ayah Kandung</h3>
+
+                        <div>
+                            <label for="nik_ayah" class="{{ $labelCls }}">NIK Ayah <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="nik_ayah" id="nik_ayah" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" value="{{ old('nik_ayah') }}" class="{{ $inputCls }} font-mono">
+                            <p class="mt-1 text-xs text-text-muted">Nomor Induk Kependudukan 16 digit</p>
+                            <div class="{{ $errCls }}" id="err_nik_ayah"></div>
+                        </div>
+
+                        <div>
+                            <label for="nama_ayah" class="{{ $labelCls }}">Nama Ayah <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="nama_ayah" id="nama_ayah" required maxlength="255" value="{{ old('nama_ayah') }}" class="{{ $inputCls }}">
+                            <div class="{{ $errCls }}" id="err_nama_ayah"></div>
+                        </div>
+
+                        <div>
+                            <label for="pekerjaan_ayah" class="{{ $labelCls }}">Pekerjaan Ayah <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="pekerjaan_ayah" id="pekerjaan_ayah" required maxlength="100" value="{{ old('pekerjaan_ayah') }}" class="{{ $inputCls }}">
+                            <div class="{{ $errCls }}" id="err_pekerjaan_ayah"></div>
+                        </div>
+
+                        <div>
+                            <label for="penghasilan_ayah" class="{{ $labelCls }}">Penghasilan Ayah <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <select name="penghasilan_ayah" id="penghasilan_ayah" required class="{{ $inputCls }}">
                                 <option value="">-- Pilih --</option>
-                                <option value="S" {{ old('ukuran_seragam') == 'S' ? 'selected' : '' }}>S</option>
-                                <option value="M" {{ old('ukuran_seragam') == 'M' ? 'selected' : '' }}>M</option>
-                                <option value="L" {{ old('ukuran_seragam') == 'L' ? 'selected' : '' }}>L</option>
-                                <option value="XL" {{ old('ukuran_seragam') == 'XL' ? 'selected' : '' }}>XL</option>
-                                <option value="XXL" {{ old('ukuran_seragam') == 'XXL' ? 'selected' : '' }}>XXL</option>
+                                <option value="<1jt" {{ old('penghasilan_ayah') == '<1jt' ? 'selected' : '' }}>&lt; 1 Juta</option>
+                                <option value="1-2jt" {{ old('penghasilan_ayah') == '1-2jt' ? 'selected' : '' }}>1 - 2 Juta</option>
+                                <option value="2-3jt" {{ old('penghasilan_ayah') == '2-3jt' ? 'selected' : '' }}>2 - 3 Juta</option>
+                                <option value="3-5jt" {{ old('penghasilan_ayah') == '3-5jt' ? 'selected' : '' }}>3 - 5 Juta</option>
+                                <option value=">5jt" {{ old('penghasilan_ayah') == '>5jt' ? 'selected' : '' }}>&gt; 5 Juta</option>
                             </select>
-                            <div class="error-message" id="err_ukuran_seragam"></div>
+                            <div class="{{ $errCls }}" id="err_penghasilan_ayah"></div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" class="{{ $btnSecondary }}" onclick="prevStep(2)"><span class="arrow" aria-hidden="true">←</span> Kembali</button>
+                            <button type="button" class="{{ $btnPrimary }}" onclick="nextStep(2)">Lanjut <span class="arrow" aria-hidden="true">→</span></button>
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="form-group">
-                            <label class="required">Anak Ke-</label>
-                            <input type="number" name="anak_ke" id="anak_ke" required min="1" value="{{ old('anak_ke') }}">
-                            <div class="error-message" id="err_anak_ke"></div>
+                    <!-- Step 3: Data Ibu -->
+                    <div class="step hidden space-y-5 [&.active]:block" data-step="3">
+                        <h3 class="{{ $stepTitle }}">Tahap 3: Data Ibu Kandung</h3>
+
+                        <div>
+                            <label for="nik_ibu" class="{{ $labelCls }}">NIK Ibu <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="nik_ibu" id="nik_ibu" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" value="{{ old('nik_ibu') }}" class="{{ $inputCls }} font-mono">
+                            <p class="mt-1 text-xs text-text-muted">Nomor Induk Kependudukan 16 digit</p>
+                            <div class="{{ $errCls }}" id="err_nik_ibu"></div>
                         </div>
-                        <div class="form-group">
-                            <label class="required">Jumlah Saudara</label>
-                            <input type="number" name="jumlah_saudara" id="jumlah_saudara" required min="1" value="{{ old('jumlah_saudara') }}">
-                            <div class="error-message" id="err_jumlah_saudara"></div>
+
+                        <div>
+                            <label for="nama_ibu" class="{{ $labelCls }}">Nama Ibu <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="nama_ibu" id="nama_ibu" required maxlength="255" value="{{ old('nama_ibu') }}" class="{{ $inputCls }}">
+                            <div class="{{ $errCls }}" id="err_nama_ibu"></div>
+                        </div>
+
+                        <div>
+                            <label for="pekerjaan_ibu" class="{{ $labelCls }}">Pekerjaan Ibu <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="pekerjaan_ibu" id="pekerjaan_ibu" required maxlength="100" value="{{ old('pekerjaan_ibu') }}" class="{{ $inputCls }}">
+                            <div class="{{ $errCls }}" id="err_pekerjaan_ibu"></div>
+                        </div>
+
+                        <div>
+                            <label for="penghasilan_ibu" class="{{ $labelCls }}">Penghasilan Ibu <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <select name="penghasilan_ibu" id="penghasilan_ibu" required class="{{ $inputCls }}">
+                                <option value="">-- Pilih --</option>
+                                <option value="<1jt" {{ old('penghasilan_ibu') == '<1jt' ? 'selected' : '' }}>&lt; 1 Juta</option>
+                                <option value="1-2jt" {{ old('penghasilan_ibu') == '1-2jt' ? 'selected' : '' }}>1 - 2 Juta</option>
+                                <option value="2-3jt" {{ old('penghasilan_ibu') == '2-3jt' ? 'selected' : '' }}>2 - 3 Juta</option>
+                                <option value="3-5jt" {{ old('penghasilan_ibu') == '3-5jt' ? 'selected' : '' }}>3 - 5 Juta</option>
+                                <option value=">5jt" {{ old('penghasilan_ibu') == '>5jt' ? 'selected' : '' }}>&gt; 5 Juta</option>
+                            </select>
+                            <div class="{{ $errCls }}" id="err_penghasilan_ibu"></div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" class="{{ $btnSecondary }}" onclick="prevStep(3)"><span class="arrow" aria-hidden="true">←</span> Kembali</button>
+                            <button type="button" class="{{ $btnPrimary }}" onclick="nextStep(3)">Lanjut <span class="arrow" aria-hidden="true">→</span></button>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="required">Alamat Lengkap</label>
-                        <textarea name="alamat_lengkap" id="alamat_lengkap" required rows="3">{{ old('alamat_lengkap') }}</textarea>
-                        <div class="error-message" id="err_alamat_lengkap"></div>
+                    <!-- Step 4: Alamat & Berkas -->
+                    <div class="step hidden space-y-5 [&.active]:block" data-step="4">
+                        <h3 class="{{ $stepTitle }}">Tahap 4: Alamat &amp; Kontak Orang Tua</h3>
+
+                        <div>
+                            <label for="no_kk" class="{{ $labelCls }}">No. KK (Kartu Keluarga) <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="text" name="no_kk" id="no_kk" required maxlength="16" inputmode="numeric" placeholder="16 digit angka" value="{{ old('no_kk') }}" class="{{ $inputCls }} font-mono">
+                            <p class="mt-1 text-xs text-text-muted">Nomor Kartu Keluarga 16 digit</p>
+                            <div class="{{ $errCls }}" id="err_no_kk"></div>
+                        </div>
+
+                        <div>
+                            <label for="no_hp_wa" class="{{ $labelCls }}">No. HP / WhatsApp <span class="text-status-error" aria-hidden="true">*</span></label>
+                            <input type="tel" name="no_hp_wa" id="no_hp_wa" required maxlength="13" placeholder="08xxxxxxxxxx" value="{{ old('no_hp_wa') }}" class="{{ $inputCls }}">
+                            <p class="mt-1 text-xs text-text-muted">Format: 08xxxxxxxxxx (akan dinormalisasi otomatis dari format +62, 62, atau dengan spasi/tanda hubung)</p>
+                            <div class="{{ $errCls }}" id="err_no_hp_wa"></div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" class="{{ $btnSecondary }}" onclick="prevStep(4)"><span class="arrow" aria-hidden="true">←</span> Kembali</button>
+                            <button type="submit" class="{{ $btnPrimary }}">Kirim Pendaftaran</button>
+                        </div>
                     </div>
-
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Lanjut <span class="arrow">→</span></button>
-                    </div>
-                </div>
-
-                <!-- Step 2: Data Ayah -->
-                <div class="step" data-step="2">
-                    <h3 class="section-title">Tahap 2: Data Ayah Kandung</h3>
-
-                    <div class="form-group">
-                        <label class="required">NIK Ayah</label>
-                        <input type="text" name="nik_ayah" id="nik_ayah" required maxlength="16" placeholder="16 digit angka" value="{{ old('nik_ayah') }}">
-                        <div class="help-text">Nomor Induk Kependudukan 16 digit</div>
-                        <div class="error-message" id="err_nik_ayah"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Nama Ayah</label>
-                        <input type="text" name="nama_ayah" id="nama_ayah" required maxlength="255" value="{{ old('nama_ayah') }}">
-                        <div class="error-message" id="err_nama_ayah"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Pekerjaan Ayah</label>
-                        <input type="text" name="pekerjaan_ayah" id="pekerjaan_ayah" required maxlength="100" value="{{ old('pekerjaan_ayah') }}">
-                        <div class="error-message" id="err_pekerjaan_ayah"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Penghasilan Ayah</label>
-                        <select name="penghasilan_ayah" id="penghasilan_ayah" required>
-                            <option value="">-- Pilih --</option>
-                            <option value="<1jt" {{ old('penghasilan_ayah') == '<1jt' ? 'selected' : '' }}>&lt; 1 Juta</option>
-                            <option value="1-2jt" {{ old('penghasilan_ayah') == '1-2jt' ? 'selected' : '' }}>1 - 2 Juta</option>
-                            <option value="2-3jt" {{ old('penghasilan_ayah') == '2-3jt' ? 'selected' : '' }}>2 - 3 Juta</option>
-                            <option value="3-5jt" {{ old('penghasilan_ayah') == '3-5jt' ? 'selected' : '' }}>3 - 5 Juta</option>
-                            <option value=">5jt" {{ old('penghasilan_ayah') == '>5jt' ? 'selected' : '' }}>&gt; 5 Juta</option>
-                        </select>
-                        <div class="error-message" id="err_penghasilan_ayah"></div>
-                    </div>
-
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)"><span class="arrow">←</span> Kembali</button>
-                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Lanjut <span class="arrow">→</span></button>
-                    </div>
-                </div>
-
-                <!-- Step 3: Data Ibu -->
-                <div class="step" data-step="3">
-                    <h3 class="section-title">Tahap 3: Data Ibu Kandung</h3>
-
-                    <div class="form-group">
-                        <label class="required">NIK Ibu</label>
-                        <input type="text" name="nik_ibu" id="nik_ibu" required maxlength="16" placeholder="16 digit angka" value="{{ old('nik_ibu') }}">
-                        <div class="help-text">Nomor Induk Kependudukan 16 digit</div>
-                        <div class="error-message" id="err_nik_ibu"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Nama Ibu</label>
-                        <input type="text" name="nama_ibu" id="nama_ibu" required maxlength="255" value="{{ old('nama_ibu') }}">
-                        <div class="error-message" id="err_nama_ibu"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Pekerjaan Ibu</label>
-                        <input type="text" name="pekerjaan_ibu" id="pekerjaan_ibu" required maxlength="100" value="{{ old('pekerjaan_ibu') }}">
-                        <div class="error-message" id="err_pekerjaan_ibu"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">Penghasilan Ibu</label>
-                        <select name="penghasilan_ibu" id="penghasilan_ibu" required>
-                            <option value="">-- Pilih --</option>
-                            <option value="<1jt" {{ old('penghasilan_ibu') == '<1jt' ? 'selected' : '' }}>&lt; 1 Juta</option>
-                            <option value="1-2jt" {{ old('penghasilan_ibu') == '1-2jt' ? 'selected' : '' }}>1 - 2 Juta</option>
-                            <option value="2-3jt" {{ old('penghasilan_ibu') == '2-3jt' ? 'selected' : '' }}>2 - 3 Juta</option>
-                            <option value="3-5jt" {{ old('penghasilan_ibu') == '3-5jt' ? 'selected' : '' }}>3 - 5 Juta</option>
-                            <option value=">5jt" {{ old('penghasilan_ibu') == '>5jt' ? 'selected' : '' }}>&gt; 5 Juta</option>
-                        </select>
-                        <div class="error-message" id="err_penghasilan_ibu"></div>
-                    </div>
-
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)"><span class="arrow">←</span> Kembali</button>
-                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Lanjut <span class="arrow">→</span></button>
-                    </div>
-                </div>
-
-                <!-- Step 4: Alamat & Berkas -->
-                <div class="step" data-step="4">
-                    <h3 class="section-title">Tahap 4: Alamat & Kontak Orang Tua</h3>
-
-                    <div class="form-group">
-                        <label class="required">No. KK (Kartu Keluarga)</label>
-                        <input type="text" name="no_kk" id="no_kk" required maxlength="16" placeholder="16 digit angka" value="{{ old('no_kk') }}">
-                        <div class="help-text">Nomor Kartu Keluarga 16 digit</div>
-                        <div class="error-message" id="err_no_kk"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="required">No. HP / WhatsApp</label>
-                        <input type="tel" name="no_hp_wa" id="no_hp_wa" required maxlength="13" placeholder="08xxxxxxxxxx" value="{{ old('no_hp_wa') }}">
-                        <div class="help-text">Format: 08xxxxxxxxxx (akan dinormalisasi otomatis dari format +62, 62, atau dengan spasi/tanda hubung)</div>
-                        <div class="error-message" id="err_no_hp_wa"></div>
-                    </div>
-
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-secondary" onclick="prevStep(4)"><span class="arrow">←</span> Kembali</button>
-                        <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
-                    </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
 
-        <p style="text-align: center; margin-top: 20px; color: #666;">
-            <a href="/" style="color: #2c5f2d;">← Kembali ke Beranda</a>
+        <p class="mt-5 text-center text-sm">
+            <a href="/" class="inline-flex min-h-[44px] items-center text-brand-primary underline-offset-4 hover:underline">← Kembali ke Beranda</a>
         </p>
     </div>
 
@@ -375,6 +363,8 @@
                 }
             });
         });
+
+        showStep(1);
 
         // Phone number formatting helper
         document.getElementById('no_hp_wa')?.addEventListener('input', function(e) {

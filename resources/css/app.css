@@ -5,7 +5,58 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/assets/fonts/PlusJakartaSans-Variable.woff2') format('woff2');
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand-primary: #593b59;
+    --color-brand-hover: #4a2f4a;
+    --color-brand-accent: #765575;
+    --color-brand-tint: #f3eaf0;
+    --color-accent-rose: #c98f9b;
+    --color-accent-rose-soft: #f4e3e7;
+
+    --color-surface-canvas: #fbf5f0;
+    --color-surface-card: #ffffff;
+
+    --color-text-primary: #202a35;
+    --color-text-muted: #556270;
+
+    --color-border-default: #e8dde2;
+    --color-border-control: #766b74;
+
+    --color-status-success: #1f6a3f;
+    --color-status-info: #1e4b7a;
+    --color-status-warning: #7d5000;
+    --color-status-error: #b42318;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: 5.5rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    body {
+        @apply bg-surface-canvas font-sans text-text-primary antialiased;
+        line-height: 1.6;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-primary);
+        outline-offset: 2px;
+    }
 }
