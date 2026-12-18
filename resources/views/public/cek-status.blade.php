@@ -7,12 +7,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="mx-auto max-w-3xl px-4 py-8">
-        <div class="overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-md">
-            <header class="bg-brand-primary px-6 py-5 text-white">
-                <h1 class="text-2xl font-semibold">Cek Status Pendaftaran</h1>
-                <p class="mt-1 text-sm text-white/80">RA Daarussalam</p>
-            </header>
+    <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+        <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('public.home') }}" class="flex min-h-[44px] items-center gap-3">
+                <img src="/assets/images/logo-ra-daarussalam.png" alt="Logo RA Daarussalam" class="h-9 w-9 rounded-md bg-white object-contain p-1 ring-1 ring-border-default">
+                <span class="font-semibold text-brand-primary">RA Daarussalam</span>
+            </a>
+            <a href="{{ route('public.home') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-text-muted hover:text-brand-primary">&larr; Beranda</a>
+        </header>
+
+        <div class="overflow-hidden rounded-xl border border-border-default bg-surface-card shadow-sm">
+            <div class="border-b border-border-default bg-brand-tint px-6 py-5">
+                <h1 class="text-xl font-bold tracking-tight text-brand-primary sm:text-2xl">Cek Status Pendaftaran</h1>
+                <p class="mt-1 text-sm text-text-muted">Masukkan data pendaftar untuk melihat status terkini.</p>
+            </div>
 
             <div class="p-6 sm:p-8">
                 @if (session('error'))

@@ -16,12 +16,20 @@
         $stepTitle = 'border-b border-border-default pb-3 text-lg font-semibold text-brand-primary';
     @endphp
 
-    <div class="mx-auto max-w-3xl px-4 py-8">
-        <div class="overflow-hidden rounded-lg border border-border-default bg-surface-card shadow-lg">
-            <header class="bg-brand-primary px-6 py-5 text-white">
-                <h1 class="text-2xl font-semibold">Formulir Pendaftaran Online</h1>
-                <p class="mt-1 text-sm text-white/80">{{ $tahun_ajaran->nama_tahun ?? 'RA Daarussalam' }} - {{ $gelombang->nama_gelombang ?? 'Gelombang PPDB' }}</p>
-            </header>
+    <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+        <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('public.home') }}" class="flex min-h-[44px] items-center gap-3">
+                <img src="/assets/images/logo-ra-daarussalam.png" alt="Logo RA Daarussalam" class="h-9 w-9 rounded-md bg-white object-contain p-1 ring-1 ring-border-default">
+                <span class="font-semibold text-brand-primary">RA Daarussalam</span>
+            </a>
+            <a href="{{ route('public.home') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-text-muted hover:text-brand-primary">&larr; Beranda</a>
+        </header>
+
+        <div class="overflow-hidden rounded-xl border border-border-default bg-surface-card shadow-sm">
+            <div class="border-b border-border-default bg-brand-tint px-6 py-5">
+                <h1 class="text-xl font-bold tracking-tight text-brand-primary sm:text-2xl">Formulir Pendaftaran Online</h1>
+                <p class="mt-1 text-sm text-text-muted">{{ $tahun_ajaran->nama_tahun ?? 'RA Daarussalam' }} &middot; {{ $gelombang->nama_gelombang ?? 'Gelombang PPDB' }}</p>
+            </div>
 
             <div class="p-6 sm:p-8">
                 @if (session('error'))
@@ -39,24 +47,19 @@
                 @endif
 
                 <!-- Step Indicator -->
-                <div class="mb-8 flex justify-center gap-4 sm:gap-6">
-                    <div class="flex flex-col items-center gap-2">
-                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="1" data-label="Data Anak">1</div>
-                        <span class="text-xs text-text-muted">Data Anak</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="2" data-label="Data Ayah">2</div>
-                        <span class="text-xs text-text-muted">Data Ayah</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="3" data-label="Data Ibu">3</div>
-                        <span class="text-xs text-text-muted">Data Ibu</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div class="step-dot flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE2] font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white" data-step="4" data-label="Alamat &amp; Berkas">4</div>
-                        <span class="text-xs text-text-muted">Alamat &amp; Berkas</span>
-                    </div>
-                </div>
+                <ol class="mb-8 flex items-start gap-1 sm:gap-2">
+                    @foreach (['Data Anak', 'Data Ayah', 'Data Ibu', 'Alamat & Berkas'] as $i => $label)
+                        <li class="flex flex-1 items-start gap-1 sm:gap-2">
+                            <div class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
+                                <div class="step-dot flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8DDE2] text-sm font-bold text-[#4A4449] [&.active]:bg-brand-primary [&.active]:text-white [&.completed]:bg-status-success [&.completed]:text-white [&.active+span]:font-semibold [&.active+span]:text-brand-primary" data-step="{{ $i + 1 }}" data-label="{{ $label }}">{{ $i + 1 }}</div>
+                                <span class="text-[11px] leading-tight text-text-muted sm:text-xs">{{ $label }}</span>
+                            </div>
+                            @unless ($loop->last)
+                                <span aria-hidden="true" class="mt-4 h-px flex-1 bg-border-default"></span>
+                            @endunless
+                        </li>
+                    @endforeach
+                </ol>
 
                 <form method="POST" action="{{ route('public.daftar.store') }}" id="registrationForm">
                     @csrf
