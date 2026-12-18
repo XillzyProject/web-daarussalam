@@ -4,9 +4,14 @@
 
 @section('content')
 @php($isAdmin = auth()->user()->isAdmin())
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">{{ $pendaftaran->nama_lengkap }}</h1>
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl font-bold text-text-primary">{{ $pendaftaran->nama_lengkap }}</h1>
+            @unless ($isAdmin)
+                <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-brand-tint text-brand-primary border border-accent-rose">Akses Pimpinan</span>
+            @endunless
+        </div>
         <p class="text-sm text-gray-500 font-mono">{{ $pendaftaran->no_pendaftaran }} · {{ optional($pendaftaran->tahunAjaran)->nama_tahun }} · {{ optional($pendaftaran->gelombang)->nama_gelombang }}</p>
     </div>
     <div class="flex items-center space-x-2">
@@ -119,7 +124,7 @@
                     <p class="text-sm text-gray-600 mb-3">Verifikasi mengubah status menjadi terverifikasi dan memakai satu kursi kelas {{ $pendaftaran->kelompok_belajar }}.</p>
                     <form method="POST" action="{{ route('admin.pendaftaran.verifikasi', $pendaftaran->no_pendaftaran) }}">
                         @csrf
-                        <button type="submit" class="w-full px-4 py-2 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-700">Verifikasi &amp; pakai kursi</button>
+                        <button type="submit" class="w-full px-4 py-2 min-h-[44px] bg-status-success text-white text-sm rounded-lg hover:bg-[#17532F]">Verifikasi &amp; pakai kursi</button>
                     </form>
                 </section>
             @endif
@@ -137,7 +142,7 @@
                             <option value="A" @selected($pendaftaran->kelompok_belajar === 'A')>Kelas A</option>
                             <option value="B" @selected($pendaftaran->kelompok_belajar === 'B')>Kelas B</option>
                         </select>
-                        <button type="submit" class="w-full px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700">Setujui (diterima)</button>
+                        <button type="submit" class="w-full px-4 py-2 min-h-[44px] bg-brand-primary text-white text-sm rounded-lg hover:bg-brand-hover">Setujui (diterima)</button>
                     </form>
                 </section>
             @endif

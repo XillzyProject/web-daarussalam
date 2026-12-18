@@ -3,67 +3,64 @@
 @section('title', 'Login - RA Daarussalam')
 
 @section('content')
-<div class="min-h-screen flex items-center justify-center">
-    <div class="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-sm border border-gray-200">
+<div class="min-h-[70vh] flex items-center justify-center py-8">
+    <div class="max-w-md w-full space-y-6 p-6 sm:p-8 bg-surface-card rounded-lg shadow-sm border border-border-default">
         <div class="text-center">
-            <h1 class="text-3xl font-bold text-indigo-600">RA Daarussalam</h1>
-            <p class="mt-2 text-gray-600">Sistem PPDB - Login Admin</p>
+            <img src="/assets/images/logo-ra-daarussalam.png" alt="Logo RA Daarussalam" class="h-16 w-16 mx-auto rounded-lg">
+            <h1 class="mt-3 text-2xl font-bold text-brand-primary">RA Daarussalam</h1>
+            <p class="mt-1 text-sm text-text-muted">Sistem PPDB - Login Admin</p>
         </div>
 
-        <form class="mt-8 space-y-6" method="POST" action="{{ route('login') }}">
+        <form class="space-y-5" method="POST" action="{{ route('login') }}">
             @csrf
 
             <div>
-                <label for="email" class="sr-only">Email</label>
-                <input 
-                    id="email" 
-                    name="email" 
-                    type="email" 
-                    autocomplete="email" 
-                    required 
+                <label for="email" class="block text-sm font-medium text-text-primary mb-1">Email</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
                     value="{{ old('email') }}"
-                    class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                    placeholder="Email">
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary placeholder-text-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
+                    placeholder="nama@ra-daarussalam.sch.id">
                 @error('email')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-xs text-[#B42318]">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label for="password" class="sr-only">Kata Sandi</label>
-                <input 
-                    id="password" 
-                    name="password" 
-                    type="password" 
-                    autocomplete="current-password" 
-                    required 
-                    class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                <label for="password" class="block text-sm font-medium text-text-primary mb-1">Kata Sandi</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    class="w-full min-h-[44px] px-3 py-2 rounded-md border border-border-control bg-surface-card text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
                     placeholder="Kata Sandi">
                 @error('password')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-xs text-[#B42318]">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div class="flex items-center justify-between">
-                <div class="flex items-center">
-                    <input 
-                        id="remember" 
-                        name="remember" 
-                        type="checkbox" 
-                        class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
-                    <label for="remember" class="ml-2 block text-sm text-gray-900">
-                        Ingat saya
-                    </label>
-                </div>
+            <div class="flex items-center gap-2">
+                <input
+                    id="remember"
+                    name="remember"
+                    type="checkbox"
+                    class="h-4 w-4 accent-brand-primary rounded border-border-control">
+                <label for="remember" class="text-sm text-text-primary">
+                    Ingat saya
+                </label>
             </div>
 
-            <div>
-                <button 
-                    type="submit" 
-                    class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Masuk
-                </button>
-            </div>
+            <button
+                type="submit"
+                class="w-full min-h-[44px] px-6 py-2 rounded-md text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:ring-offset-2">
+                Masuk
+            </button>
         </form>
     </div>
 </div>

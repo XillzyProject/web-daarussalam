@@ -29,7 +29,7 @@ class PendaftaranController extends Controller
         $filters = $request->only(['q', 'status', 'status_berkas', 'kelas', 'jalur_daftar', 'gelombang_id', 'tahun_ajaran_id']);
 
         return view('admin.pendaftaran.index', [
-            'pendaftaran' => PendaftaranSiswa::with(['orangTua', 'gelombang', 'tahunAjaran'])
+            'pendaftaran' => PendaftaranSiswa::with(['orangTua', 'gelombang', 'tahunAjaran', 'pembayaran'])
                 ->filtered($filters)
                 ->latest('id')
                 ->paginate(25)

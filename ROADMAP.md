@@ -27,13 +27,13 @@
 - [x] Salin aset visual resmi (9 berkas: font Plus Jakarta Sans, logo RA, foto hero/gedung, 5 ilustrasi fasilitas) ke `public/assets/` dan `public/uploads/illustrations/`.
 - [x] Konfigurasi token `@theme` Deep Purple (`#593B59`) dan font `Plus Jakarta Sans` pada `resources/css/app.css` (Tailwind 4.0 + Vite).
 - [x] Redesign & polish 4 halaman publik (`/`, `/daftar`, `/cek-status`, `/cek-status/token/{no}`): Tailwind utility + token Deep Purple, section `#cek-status` baru di beranda, error validasi redirect `back()`, kontainer `max-w-3xl`.
-- [ ] Verifikasi Gelombang 1: `npm run build` sukses & `php artisan test` tetap **197 passed** (selesai) — sisa: `git commit` dan cek mobile fisik.
+- [x] Verifikasi Gelombang 1: `npm run build` sukses & `php artisan test` tetap **197 passed**; sudah di-commit (`cefe04f` docs, `7fc7440` feat ui) — sisa: cek mobile fisik.
 
 ### Gelombang 2: Dashboard Back-Office (`resources/views/admin/`)
-- [ ] Satukan layout Admin TU & Kepala Sekolah ke Tailwind CSS 4.0 + Vite dengan tema Deep Purple (`#593B59`).
-- [ ] Rapikan kartu statistik dasbor (kuota A/B, status pendaftaran, `per_status_berkas`, **Total Diterima**, **Total Terverifikasi**).
-- [ ] Rapikan tabel pendaftar & filter (pastikan kolom **Aksi → Lihat Detail** tetap tampil untuk Kepala Sekolah; tampilkan badge **Mode Baca** di halaman CMS/pembayaran dan **Akses Pimpinan** di halaman pendaftar).
-- [ ] Verifikasi Gelombang 2: `npm run build` sukses, `php artisan test` tetap **197 passed**, uji login kedua peran di peramban, lalu `git commit`.
+- [x] Satukan layout Admin TU & Kepala Sekolah ke Tailwind CSS 4.0 + Vite dengan tema Deep Purple (`#593B59`): `admin/layouts/app.blade.php` (CDN dihapus, `@vite`, nav + pill peran), `admin/auth/login.blade.php`, dasbor Admin TU & Kepsek, CMS Kepsek, `pendaftaran/{index,show,create,edit,form}`, `pembayaran/rekap` — 0 `indigo-*` dan 0 CDN.
+- [x] Rapikan kartu statistik dasbor (kuota A/B, status pendaftaran, `per_status_berkas`, **Total Diterima**, **Total Terverifikasi**).
+- [x] Rapikan tabel pendaftar & filter: kolom **Bayar** (badge dari accessor `status_bayar` di model, controller tak diubah), NIK sub-teks font-mono, **Aksi → Lihat Detail** tetap tampil untuk Kepala Sekolah; badge **Mode Baca** (CMS/pembayaran) dan **Akses Pimpinan** (daftar/rincian pendaftar).
+- [ ] Verifikasi Gelombang 2: `npm run build` sukses, `php artisan test` tetap **197 passed**, uji login kedua peran di peramban (selesai) — sisa: `git commit`.
 
 ---
 

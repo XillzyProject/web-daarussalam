@@ -14,12 +14,20 @@
   - `PRD.md`: `/cek-status` ditetapkan `POST`-only dengan formulir `#cek-status` di beranda; catatan zona waktu (`config/app.php` tetap `UTC`, pemanggil wajib `now('Asia/Jakarta')`) ditambahkan; lebar kontainer diselaraskan.
   - `PublicHomeController:31` & `PublicRegistrationController:143` → `now('Asia/Jakarta')`.
   - `.env.example` → `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`; `README.md` → Node ≥20.19 (Vite 7), `npm run build` wajib, 13 berkas migrasi, pohon tes aktual; `DESIGN.md` → `#D5C8CE` dihapus, token `--color-accent-rose-soft: #F4E3E7` ditambahkan; `AGENTS.md` §4 → 4 cakupan statistik.
-- **Fitur 5 — UI Polish Gelombang 1 (Portal Publik) — selesai, menunggu commit:**
+- **Fitur 5 — UI Polish Gelombang 1 (Portal Publik) — selesai & ter-commit (`cefe04f`, `7fc7440`):**
   - `resources/css/app.css`: `@theme` Deep Purple (`#593B59`, `#4A2F4A`, `#765575`, `#F3EAF0`, `#C98F9B`, `#F4E3E7`, `#FBF5F0`, kanvas/kartu, teks, border, 4 warna status) + `@font-face` Plus Jakarta Sans + base body.
   - 9 aset v1 disalin ke `public/assets/{fonts,images,images/illustrations}` & `public/uploads/illustrations/`.
   - 4 view publik (`home`, `daftar`, `cek-status`, `token`) ditulis ulang dengan utility Tailwind + `@vite`; inline CSS hijau & CDN dihapus. Beranda kini punya section `#cek-status` (form `POST /cek-status`, error validasi `back()` + `@error`, tautan nav `#cek-status`), kontainer token `max-w-3xl`. Nama `route()`, atribut `name`, action form, teks validasi tidak diubah.
   - `tests/TestCase.php`: `$this->withoutVite()` agar tes tidak bergantung manifest build.
   - Terverifikasi di peramban (`php artisan serve` port 8123): beranda, anchor `#cek-status`, submit tidak valid → redirect `/` dengan daftar error, `/daftar` 4 tahap + validasi klien.
+- **Fitur 5 — UI Polish Gelombang 2 (Back-Office `resources/views/admin/`) — selesai, menunggu commit:**
+  - `admin/layouts/app.blade.php`: CDN Tailwind dihapus → `@vite`, token Deep Purple, pill peran, nav memakai `route()` (bug lama `/admin/pembayaran/rekap` → `route('admin.pembayaran.rekap')`).
+  - `admin/auth/login.blade.php`, dasbor Admin TU & Kepala Sekolah, `kepsek/cms/index`, `partials/ppdb-stats`, `pendaftaran/{index,show,create,edit,form}`, `pembayaran/rekap`, `profil-sekolah/cms/{list,form}` dimigrasikan; tidak ada lagi `indigo-*` maupun CDN di `resources/views` (kecuali `welcome.blade.php` bawaan Laravel yang tidak dirutekan).
+  - D1: kolom **Bayar** memakai accessor computed `status_bayar` di `App\Models\PendaftaranSiswa` (nilai `belum_bayar`/`cicilan`/`lunas` dari relasi `pembayaran` + `tahunAjaran->total_biaya`; bukan kolom fisik DB, menjaga 3NF). `PendaftaranController@index` menambah `'pembayaran'` di `with([...])` agar tidak N+1. NIK jadi sub-teks `font-mono text-xs` di bawah Nama Anak.
+  - D2: tautan aksi "Rincian" → **Lihat Detail**; kolom Aksi tetap ada untuk Kepala Sekolah hanya berisi "Lihat Detail".
+  - D3: teks "Tampilan baca saja untuk Kepala Sekolah." dipertahankan; badge pill **Mode Baca** di ringkasan CMS Kepsek + rekap pembayaran (non-admin), **Akses Pimpinan** di daftar & rincian pendaftar (non-admin).
+  - 4 cakupan statistik dasbor dipertahankan (kuota A/B, `per_status`, `per_status_berkas`, Total Diterima vs Total Terverifikasi).
+  - Verifikasi: `npm run build` 589 ms (`app-BhnL-e6X.css` 69.94 kB), `php artisan test` **197 passed (1.055 assertions)**, peramban login Admin TU & Kepala Sekolah (0 CDN, 0 `indigo-*`, aset build HTTP 200; data uji sementara sudah dihapus).
 - **Backend Fitur 1–4 (Converged):** Seluruh 12 tabel 3NF, 6 modul CMS, pendaftaran daring 4 tahap, cek status UU PDP (NIK + 4 digit akhir HP), operasional Admin TU (input luring, berkas susulan, pembayaran 3 tahap dengan alur 2 langkah `pembayaran_1`, tolak dengan `alasan_penolakan`, *soft delete* kuota), pengesahan Kepala Sekolah, statistik (`per_status_berkas`, *Total Diterima* vs *Total Terverifikasi*), cetak Formulir PDF 1 halaman A4, serta ekspor PDF/Excel telah tuntas (`T048`, `T049`, `T050` selesai; 0 *gap findings*).
 - **Perbaikan Lingkungan Lokal:** `.env` diarahkan ke `CACHE_STORE=file` dan `QUEUE_CONNECTION=sync` agar `/login` tidak mencari tabel `cache`. Akun uji lokal (`admin@daarussalam.test` & `kepsek@daarussalam.test`, sandi `password123`) dibuat langsung via Tinker tanpa menyentuh `UserSeeder.php`.
 - **Sinkronisasi Dokumen Acuan (Tema Deep Purple):** `PRD.md`, `PROJECT.md`, `DESIGN.md`, dan `.impeccable/design.json` telah diperbarui menggunakan warna primer **Deep Purple (`#593B59`)** sesuai permintaan klien dan diselaraskan 100% dengan backend Fitur 1–4.
@@ -27,16 +35,15 @@
 - **Hermes & Remote Telegram:** Terhubung ke `agentrouter.org` (`custom:AgentRouter_openai`, model `deepseek-v4.1-flash`) dan `Hermes_Gateway` aktif sebagai Windows Scheduled Task.
 
 ### Belum Dikerjakan
-- **Fitur 5 — UI Polish Gelombang 2:** Penyatuan tampilan `resources/views/admin/` (Dashboard Admin TU & Kepala Sekolah).
+- **Fitur 5 — UI Polish Gelombang 2:** selesai, tinggal `git commit` di cabang `ui-polish` (belum di-push).
 - **Publikasi & Evaluasi Akhir:** *Smoke test* menyeluruh di peramban, *deployment* ke *shared hosting* + SSL, eksekusi 16 skenario Black Box (`BB-01` s.d. `BB-16`), dan UAT Google Form (2 internal + 10 orang tua).
 
 ---
 
 ## 2. Langkah Berikutnya (Prioritas Eksekusi Sekarang)
 
-1. **Commit Gelombang 1 (menunggu persetujuan user):** `npm run build` sudah sukses dan `php artisan test` tetap **197 passed (1.055 assertions)**; sisa cek tampilan mobile fisik lalu `git commit` di cabang `ui-polish` (berkas dokumen acuan masih *untracked*).
-2. **Lanjut ke Fitur 5 Gelombang 2 (`resources/views/admin/`):**
-   - Terapkan tema Deep Purple yang sama pada layout admin, dasbor statistik (`per_status_berkas`, *Total Diterima*, *Total Terverifikasi*), tabel pendaftar, dan rincian pendaftar dengan tetap menjaga kolom **Aksi → Lihat Detail** bagi Kepala Sekolah.
+1. **Commit Gelombang 2 (menunggu persetujuan user):** build & tes sudah hijau (197 passed / 1.055 assertions), peramban kedua peran sudah dicek; sisa `git commit` di `ui-polish` lalu cek tampilan mobile fisik Gelombang 1 & 2.
+2. **Setelah Gelombang 2 ter-commit:** lanjut ke Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
 
 ---
 

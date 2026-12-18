@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Observers\PendaftaranSiswaObserver;
 use App\Services\QuotaService;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -98,6 +99,25 @@ class PendaftaranSiswa extends Model
         if ($classesByYear) {
             app(QuotaService::class)->syncSeats($classesByYear);
         }
+    }
+
+    /**
+     * Badge kolom Bayar untuk tabel admin (DESIGN.md §Table Pendaftar).
+     * Nilai dihitung dari relasi pembayaran + tahunAjaran->total_biaya (bukan kolom fisik DB).
+     * Relasi pembayaran di-eager-load oleh PendaftaranController@index (with('pembayaran')).
+     */
+    protected function statusBayar(): Attribute
+    {
+        return Attribute::make(get: function (): string {
+            $dibayar = (int) $this->pembayaran->sum('nominal');
+            $total = (int) (optional($this->tahunAjaran)->total_biaya ?? 0);
+
+            if ($dibayar <= 0) {
+                return 'belum_bayar';
+            }
+
+            return ($total > 0 && $dibayar >= $total) ? 'lunas' : 'cicilan';
+        });
     }
 
     public function tahunAjaran()

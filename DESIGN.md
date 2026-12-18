@@ -153,7 +153,7 @@ Character: Kartu statistik ringkas di kontainer `max-w-7xl mx-auto`.
 
 ### Table Pendaftar + Filter
 Character: Tabel operasional utama di dashboard Admin TU & Kepala Sekolah (`max-w-7xl mx-auto`).
-- **Columns**: `Token`, `Nama Anak` (NIK sebagai sub-teks `font-mono` di bawah nama), `Kelas`, `Gelombang`, `Jalur`, `Berkas`, `Bayar` (badge dari kolom `status_bayar`, tanpa eager load tambahan), `Status`, `Aksi`
+- **Columns**: `Token`, `Nama Anak` (NIK sebagai sub-teks `font-mono` di bawah nama), `Kelas`, `Gelombang`, `Jalur`, `Berkas`, `Bayar` (badge dari accessor computed `status_bayar`, relasi `pembayaran` di-eager-load), `Status`, `Aksi`
 - **Filter Bar**: Pencarian cepat (Token / Nama Anak / NIK), filter Gelombang, Kelas (A/B), Jalur (`online`/`offline`), Status Berkas, dan Status Pendaftaran
 - **Pagination**: Standard Laravel pagination dengan ukuran tombol minimal `44px` di mobile, halaman aktif `bg-brand-primary text-white`
 - **Akses Kepala Sekolah pada Tabel**: Kolom **`Aksi` tetap ditampilkan** khusus memuat tautan **"Lihat Detail"** agar Kepala Sekolah dapat membuka halaman rincian dan mengeksekusi aksi eksklusif pengesahan `diterima` + penetapan kelas; seluruh tombol tulis/verifikasi/tolak/hapus milik Admin TU disembunyikan

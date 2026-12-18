@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex justify-between items-center mb-5">
     <h1 class="text-2xl font-bold">{{ $title }}</h1>
-    <a class="bg-indigo-700 text-white rounded px-4 py-2" href="{{ route($resource.'.create') }}">Tambah</a>
+    <a class="inline-flex items-center min-h-[44px] bg-brand-primary text-white rounded-md px-5 py-2 hover:bg-brand-hover" href="{{ route($resource.'.create') }}">Tambah</a>
 </div>
 <ul class="bg-white rounded-lg shadow divide-y">
     @forelse ($items as $item)
@@ -12,7 +12,7 @@
                 <strong>{{ $item->$name }}</strong>
                 <p class="text-gray-600">{{ $details($item) }}</p>
             </div>
-            <a class="text-indigo-700" href="{{ route($resource.'.edit', $item) }}">Edit</a>
+            <a class="text-brand-primary" href="{{ route($resource.'.edit', $item) }}">Edit</a>
             <form method="POST" action="{{ route($resource.'.destroy', $item) }}" onsubmit="return confirm('Hapus data ini?')">
                 @csrf
                 @method('DELETE')

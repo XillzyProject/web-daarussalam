@@ -22,8 +22,8 @@
             </label>
         @endisset
         <div class="flex items-center gap-5">
-            <button class="rounded bg-indigo-700 text-white px-4 py-2">Simpan</button>
-            <a class="text-indigo-700" href="{{ route($back) }}">Kembali</a>
+            <button class="min-h-[44px] rounded-md bg-brand-primary text-white px-5 py-2 hover:bg-brand-hover">Simpan</button>
+            <a class="text-brand-primary" href="{{ route($back) }}">Kembali</a>
         </div>
     </form>
 </div>
