@@ -20,7 +20,7 @@
   - 4 view publik (`home`, `daftar`, `cek-status`, `token`) ditulis ulang dengan utility Tailwind + `@vite`; inline CSS hijau & CDN dihapus. Beranda kini punya section `#cek-status` (form `POST /cek-status`, error validasi `back()` + `@error`, tautan nav `#cek-status`), kontainer token `max-w-3xl`. Nama `route()`, atribut `name`, action form, teks validasi tidak diubah.
   - `tests/TestCase.php`: `$this->withoutVite()` agar tes tidak bergantung manifest build.
   - Terverifikasi di peramban (`php artisan serve` port 8123): beranda, anchor `#cek-status`, submit tidak valid → redirect `/` dengan daftar error, `/daftar` 4 tahap + validasi klien.
-- **Fitur 5 — UI Polish Gelombang 3 (bugfix, PDF, audit) — selesai, menunggu commit:**
+- **Fitur 5 — UI Polish Gelombang 3 (bugfix, PDF, audit) — selesai & ter-commit (`6444460`), ter-push ke `origin/ui-polish`:**
   - **P0 layout**: `admin/tahun-ajaran/index.blade.php` & `admin/gelombang/index.blade.php` sebelumnya dirender tanpa `@extends('admin.layouts.app')` (HTML mentah tanpa nav/kontainer); kini dibungkus layout + `@section('title')`/`@section('content')`.
   - PDF 3 template (`exports/registration-form`, `exports/registration-list`, `admin/exports/pembayaran-rekap`) dipetakan ke Deep Purple (0 sisa biru `#2563EB`/`#1E40AF`/`#DBEAFE`/`#BFDBFE`/`#F0F9FF`, 0 `#333`); tetap CSS inline tanpa `@vite`, `registration-form` tetap **1 halaman A4** (diverifikasi via PdfExportService: 882 kB/1 hlm, list 880 kB/1 hlm, rekap 878 kB/1 hlm).
   - Aksesibilitas: `focus:ring-brand-primary/25` (kontras 1,54:1 pada putih) → `focus:ring-brand-primary` penuh di 14 view; checkbox CMS dikecualikan dari aturan 44px; checkbox gelombang `h-4`→`h-5`; step dot `/daftar` `h-9`→`h-11` (44px) + judul tahap menjadi "Langkah N dari 4: …".
@@ -41,15 +41,15 @@
 - **Hermes & Remote Telegram:** Terhubung ke `agentrouter.org` (`custom:AgentRouter_openai`, model `deepseek-v4.1-flash`) dan `Hermes_Gateway` aktif sebagai Windows Scheduled Task.
 
 ### Belum Dikerjakan
-- **Fitur 5 — UI Polish Gelombang 3:** selesai & tervalidasi (`npm run build` + **197 passed / 1.055 assertions**), tinggal `git commit` di `ui-polish`.
-- **Publikasi & Evaluasi Akhir:** *Smoke test* menyeluruh di peramban, *deployment* ke *shared hosting* + SSL, eksekusi 16 skenario Black Box (`BB-01` s.d. `BB-16`), dan UAT Google Form (2 internal + 10 orang tua).
+- **Smoke test visual Fitur 5 (oleh pemilik proyek):** cek desktop + HP sebelum merge — (a) portal publik (`/`, `/daftar`, `/cek-status`, halaman token), (b) back-office Admin TU & Kepala Sekolah, (c) PDF formulir/list/rekap. Cabang `ui-polish` belum di-merge.
+- **Publikasi & Evaluasi Akhir:** merge `ui-polish` ke cabang utama, *deployment* ke *shared hosting* + SSL, eksekusi 16 skenario Black Box (`BB-01` s.d. `BB-16`), dan UAT Google Form (2 internal + 10 orang tua).
 
 ---
 
 ## 2. Langkah Berikutnya (Prioritas Eksekusi Sekarang)
 
-1. **Commit Gelombang 3 (menunggu persetujuan user):** seluruh perubahan murni view/PDF; build + 197 tes hijau. Setelah commit, cek tampilan mobile fisik Gelombang 1–3.
-2. **Setelah Gelombang 3 ter-commit:** lanjut ke Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
+1. **Smoke test visual oleh pemilik proyek (sebelum merge):** jalankan `php artisan serve`, cek ketiga kelompok Gelombang 1–3 di desktop & HP (lihat §1 "Belum Dikerjakan"). Fitur 5 Gelombang 1–3 sudah selesai, di-commit (`7fc7440`, `c1aca90`, `4ee72f3`, `6444460`) dan di-push ke `origin/ui-polish`; **197 passed (1.055 assertions)**.
+2. **Setelah visual disetujui:** merge `ui-polish` ke cabang utama, lalu Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
 
 ---
 
