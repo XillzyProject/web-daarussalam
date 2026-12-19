@@ -1,6 +1,6 @@
 # HANDOFF.md — Status Terkini & Langkah Berikutnya
 
-> **Terakhir diperbarui:** 18 Desember 2026  
+> **Terakhir diperbarui:** 19 Desember 2026  
 > **Cabang Git Aktif:** `ui-polish` (berbasis `persiapan-spek` yang sudah *Converged*)  
 > **Status Pengujian Terakhir:** **197 passed (1.055 assertions)** di MySQL 8.0.46 (*strict mode*)
 
@@ -20,6 +20,14 @@
   - 4 view publik (`home`, `daftar`, `cek-status`, `token`) ditulis ulang dengan utility Tailwind + `@vite`; inline CSS hijau & CDN dihapus. Beranda kini punya section `#cek-status` (form `POST /cek-status`, error validasi `back()` + `@error`, tautan nav `#cek-status`), kontainer token `max-w-3xl`. Nama `route()`, atribut `name`, action form, teks validasi tidak diubah.
   - `tests/TestCase.php`: `$this->withoutVite()` agar tes tidak bergantung manifest build.
   - Terverifikasi di peramban (`php artisan serve` port 8123): beranda, anchor `#cek-status`, submit tidak valid → redirect `/` dengan daftar error, `/daftar` 4 tahap + validasi klien.
+- **Fitur 5 — Perombakan visual beranda publik (`resources/views/public/home.blade.php`) — selesai (19 Des 2026):**
+  - Navbar: anchor `Profil`, `Program`, `Fasilitas`, `Guru` + `Cek Status` + tombol `Daftar` (desktop), menu mobile `<details>`/`<summary>` tanpa JS; semua target 44px.
+  - Hero: badge eyebrow (Akreditasi · PPDB TA · NPSN) di atas `h1`, strip kartu kuota Kelas A/B (`tabular-nums`, "sisa N", progress bar); split hero + strip ungu ringkasan dipertahankan.
+  - `#cek-status`: satu pita `#F3EAF0` full-bleed, split kiri judul + 3 poin (2 faktor NIK+4 digit HP, UU PDP, token/berkas) / kanan satu kartu putih form (`sm:grid-cols-[1.6fr_1fr_auto]`, tombol sejajar input); pembungkus kartu ganda dibuang.
+  - Kurikulum adaptif: 1 kategori → `grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`; >1 kategori → `md:grid-cols-2 lg:grid-cols-3`. Guru → kartu potret 3 kolom (avatar inisial ungu / `foto_path`, pill jabatan + kualifikasi). Fasilitas → galeri `aspect-[4/3]` 2 kolom. Berita → kartu gambar `16/10` `md:grid-cols-2`. Prestasi → daftar editorial bergaris. Ritme latar canvas/putih/ungu selang-seling.
+  - Footer 3 kolom (logo+ringkasan, kontak+jam layanan, tautan cepat + `route('login')` "Masuk staf") + bar copyright tipis.
+  - Nama `route()`, atribut `name` form, action form, teks validasi/status, dan controller/routes tidak diubah. `npm run build` ✓, `php artisan test` **197 passed (1.055 assertions)**, verifikasi peramban 1280px & 375px (0 overflow horizontal, 0 gambar rusak).
+  - **Data demo lokal (DB saja, TIDAK di-commit, seeder tidak disentuh):** profil resmi (Jl. Tugu Pahlawan Bojonggede, `+62 857-1400-6700`, `ra.daarussalamoke@gmail.com`, sejarah Yayasan Pondok Pesantren Al-Huda), 3 kategori Kurikulum (12 materi), 4 Fasilitas (`fasilitas-*.jpg`), 4 Berita, 4 Prestasi. Skrip idempoten: `C:\Users\User\AppData\Local\hermes\cache\scratch\seed_demo_home.php` (jalankan `php artisan tinker --execute="require '<path>';"`). Di mesin lain beranda kosong sampai CMS diisi.
 - **Fitur 5 — UI Polish Gelombang 3 (bugfix, PDF, audit) — selesai & ter-commit (`6444460`), ter-push ke `origin/ui-polish`:**
   - **P0 layout**: `admin/tahun-ajaran/index.blade.php` & `admin/gelombang/index.blade.php` sebelumnya dirender tanpa `@extends('admin.layouts.app')` (HTML mentah tanpa nav/kontainer); kini dibungkus layout + `@section('title')`/`@section('content')`.
   - PDF 3 template (`exports/registration-form`, `exports/registration-list`, `admin/exports/pembayaran-rekap`) dipetakan ke Deep Purple (0 sisa biru `#2563EB`/`#1E40AF`/`#DBEAFE`/`#BFDBFE`/`#F0F9FF`, 0 `#333`); tetap CSS inline tanpa `@vite`, `registration-form` tetap **1 halaman A4** (diverifikasi via PdfExportService: 882 kB/1 hlm, list 880 kB/1 hlm, rekap 878 kB/1 hlm).
@@ -48,7 +56,7 @@
 
 ## 2. Langkah Berikutnya (Prioritas Eksekusi Sekarang)
 
-1. **Smoke test visual oleh pemilik proyek (sebelum merge):** jalankan `php artisan serve`, cek ketiga kelompok Gelombang 1–3 di desktop & HP (lihat §1 "Belum Dikerjakan"). Fitur 5 Gelombang 1–3 sudah selesai, di-commit (`7fc7440`, `c1aca90`, `4ee72f3`, `6444460`) dan di-push ke `origin/ui-polish`; **197 passed (1.055 assertions)**.
+1. **Smoke test visual oleh pemilik proyek (sebelum merge):** jalankan `php artisan serve`, cek ketiga kelompok Gelombang 1–3 + perombakan visual beranda (`home.blade.php`) di desktop & HP (lihat §1 "Belum Dikerjakan"). Fitur 5 Gelombang 1–3 sudah selesai, di-commit (`7fc7440`, `c1aca90`, `4ee72f3`, `6444460`), perombakan beranda di-commit terpisah, dan semuanya di-push ke `origin/ui-polish`; **197 passed (1.055 assertions)**.
 2. **Setelah visual disetujui:** merge `ui-polish` ke cabang utama, lalu Publikasi & Evaluasi Akhir (smoke test peramban menyeluruh, deployment shared hosting + SSL, 16 skenario Black Box, UAT Google Form).
 
 ---
