@@ -34,9 +34,15 @@
     --color-border-control: #766b74;
 
     --color-status-success: #1f6a3f;
+    --color-status-success-bg: #eaf6ee;
     --color-status-info: #1e4b7a;
+    --color-status-info-bg: #eaf2fa;
     --color-status-warning: #7d5000;
+    --color-status-warning-bg: #fdf4e3;
     --color-status-error: #b42318;
+    --color-status-error-bg: #feeceb;
+
+    --color-step-inactive-text: #4a4449;
 }
 
 @layer base {
