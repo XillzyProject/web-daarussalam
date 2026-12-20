@@ -1,8 +1,8 @@
 {{-- Paginasi bertema: target sentuh 44px, halaman aktif Deep Purple (DESIGN.md §Table Pendaftar). --}}
 @if ($paginator->hasPages())
     @php
-        $tombol = 'inline-flex h-11 min-w-11 items-center justify-center rounded-md border border-border-default bg-surface-card px-3 text-sm font-medium text-text-primary transition-colors hover:border-brand-primary hover:bg-brand-tint motion-reduce:transition-none';
-        $tombolNonaktif = 'inline-flex h-11 min-w-11 items-center justify-center rounded-md border border-border-default text-text-muted opacity-60';
+        $tombol = 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border-control bg-surface-card px-3 text-sm font-medium text-text-primary transition-colors hover:border-brand-primary hover:bg-brand-tint motion-reduce:transition-none';
+        $tombolNonaktif = 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border-default bg-surface-canvas px-3 text-sm text-text-muted opacity-60';
     @endphp
     <nav role="navigation" aria-label="Navigasi halaman" class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm text-text-muted">
@@ -43,7 +43,7 @@
                     @foreach ($element as $page => $url)
                         <li>
                             @if ($page == $paginator->currentPage())
-                                <span aria-current="page" class="inline-flex h-11 min-w-11 items-center justify-center rounded-md bg-brand-primary px-3 text-sm font-semibold text-white">{{ $page }}</span>
+                                <span aria-current="page" class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-brand-primary px-3 text-sm font-semibold text-white">{{ $page }}</span>
                             @else
                                 <a href="{{ $url }}" aria-label="Halaman {{ $page }}" class="{{ $tombol }}">{{ $page }}</a>
                             @endif
